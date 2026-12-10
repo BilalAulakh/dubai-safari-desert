@@ -18,9 +18,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    // Read from localStorage or system preference
+    // A saved choice wins; otherwise the public site starts light and the admin starts dark
+    // (keep in sync with the inline script in app/layout.tsx)
     const saved = localStorage.getItem("dsd_theme") as Theme | null;
-    const initialTheme: Theme = saved === "light" ? "light" : "dark";
+    const fallback: Theme = window.location.pathname.startsWith("/admin") ? "dark" : "light";
+    const initialTheme: Theme = saved === "light" || saved === "dark" ? saved : fallback;
 
     setThemeState(initialTheme);
     applyTheme(initialTheme);

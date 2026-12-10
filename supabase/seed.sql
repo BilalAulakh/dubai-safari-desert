@@ -7,14 +7,14 @@ INSERT INTO public.site_settings (
   business_name, phone, whatsapp, email, address, google_maps_url,
   instagram_url, facebook_url, support_hours, footer_description
 ) VALUES (
-  'Safari Dune',
-  '00971569137131',
-  '00971569137131',
-  '',
-  'Sheikh Mohammed bin Rashid Blvd, Downtown Dubai, UAE',
+  'Safari Dune Tours',
+  '+971569137131',
+  '+971569137131',
+  'infoaboutsafaridunetour@gmail.com',
+  'Dubai, United Arab Emirates',
   'https://maps.google.com/?q=Dubai+Desert+Safari',
-  'https://instagram.com/safaridunetours',
-  'https://facebook.com/safaridunetours',
+  'https://www.instagram.com/safaridunetour/',
+  'https://www.facebook.com/profile.php?id=61597225893442',
   'Open Daily: 08:00 AM – 11:00 PM (GST)',
   'Premier Dubai desert safari company offering authentic Arabian adventures, red dune bashing, luxury camps, and unforgettable Bedouin hospitality.'
 ) ON CONFLICT DO NOTHING;

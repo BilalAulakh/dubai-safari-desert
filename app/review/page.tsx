@@ -25,7 +25,7 @@ export default async function DirectReviewPage() {
   const packageNames = packages.map((p) => p.name);
 
   return (
-    <div className="min-h-screen bg-[#FBF7F0] dark:bg-[#120D09] text-[#17120D] dark:text-[#FBF7F0] pt-20 pb-12 sm:pt-24 sm:pb-14 transition-colors duration-200 flex items-center justify-center">
+    <div className="min-h-screen bg-[#F7F6FB] dark:bg-[#0E0D1F] text-[#17152E] dark:text-[#F7F6FB] pt-20 pb-12 sm:pt-24 sm:pb-14 transition-colors duration-200 flex items-center justify-center">
       <div className="w-full max-w-md mx-auto px-4 sm:px-5">
         <Suspense fallback={<div className="text-center py-10 text-slate-500 text-xs">Loading review form...</div>}>
           <DirectReviewForm tourOptions={packageNames} />

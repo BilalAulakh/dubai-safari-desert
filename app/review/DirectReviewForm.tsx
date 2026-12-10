@@ -123,7 +123,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
 
   if (submitted) {
     return (
-      <div className="bg-white dark:bg-[#1D150E] rounded-2xl p-6 sm:p-8 border border-[#C89B3C]/30 shadow-xl text-center space-y-4">
+      <div className="bg-white dark:bg-[#141228] rounded-2xl p-6 sm:p-8 border border-[#5148E8]/30 shadow-xl text-center space-y-4">
         <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex items-center justify-center mx-auto shadow-md shadow-amber-500/25">
           <Heart className="w-7 h-7 fill-slate-950" />
         </div>
@@ -143,14 +143,14 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
         </div>
 
         {/* Rating Card Preview */}
-        <div className="p-3.5 rounded-xl bg-[#FBF7F0] dark:bg-[#120D09] border border-[#C89B3C]/20 max-w-sm mx-auto text-left space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-[#F7F6FB] dark:bg-[#0E0D1F] border border-[#5148E8]/20 max-w-sm mx-auto text-left space-y-1.5">
           <div className="flex items-center gap-1 text-amber-500">
             {[...Array(rating)].map((_, i) => (
               <Star key={i} className="w-4 h-4 fill-amber-500" />
             ))}
           </div>
           {selectedTour && (
-            <span className="text-[10px] font-bold uppercase text-[#8C6214] dark:text-[#E8C48A] block">
+            <span className="text-[10px] font-bold uppercase text-[#4038C4] dark:text-[#D6B36A] block">
               {selectedTour}
             </span>
           )}
@@ -195,7 +195,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
   }
 
   return (
-    <div className="bg-white dark:bg-[#1D150E] rounded-2xl p-4 sm:p-5 border border-[#C89B3C]/25 shadow-xl space-y-3.5">
+    <div className="bg-white dark:bg-[#141228] rounded-2xl p-4 sm:p-5 border border-[#5148E8]/25 shadow-xl space-y-3.5">
       {/* Header Banner */}
       <div className="text-center space-y-1">
         <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-800 dark:text-amber-400 text-[9px] font-bold uppercase tracking-wider">
@@ -219,7 +219,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
 
       <form onSubmit={handleSubmit} className="space-y-3">
         {/* Star Rating Selector */}
-        <div className="bg-[#FBF7F0] dark:bg-[#120D09] py-2 px-3 rounded-xl border border-[#C89B3C]/20 text-center space-y-1">
+        <div className="bg-[#F7F6FB] dark:bg-[#0E0D1F] py-2 px-3 rounded-xl border border-[#5148E8]/20 text-center space-y-1">
           <span className="text-[9px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
             Overall Rating *
           </span>
@@ -263,7 +263,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
               placeholder="e.g. Alex Henderson"
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
           </div>
 
@@ -277,7 +277,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
               placeholder="e.g. United Kingdom, UAE"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
           </div>
         </div>
@@ -285,17 +285,17 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
         {/* Tour Selection (Optional) */}
         <div>
           <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1 flex items-center gap-1">
-            <Compass className="w-3 h-3 text-[#C89B3C]" />
+            <Compass className="w-3 h-3 text-[#5148E8]" />
             <span>Tour Experienced (Optional)</span>
           </label>
           <select
             value={selectedTour}
             onChange={(e) => setSelectedTour(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all cursor-pointer"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all cursor-pointer"
           >
             <option value="">-- General Desert Safari / Other --</option>
             {tourOptions.map((t, idx) => (
-              <option key={idx} value={t} className="bg-white dark:bg-[#17120D]">
+              <option key={idx} value={t} className="bg-white dark:bg-[#17152E]">
                 {t}
               </option>
             ))}
@@ -312,7 +312,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
             placeholder="e.g. your.email@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
           />
         </div>
 
@@ -327,7 +327,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
             value={comment}
             onChange={(e) => setComment(e.target.value)}
             placeholder="Tell future travelers about your tour! How was the dune bashing, driver hospitality, camel ride, dinner, and shows?"
-            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all resize-none"
+            className="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all resize-none"
           />
           <div className="flex items-center justify-between text-[9px] text-slate-400 mt-0.5">
             <span>Min. 10 characters</span>
@@ -356,7 +356,7 @@ export default function DirectReviewForm({ tourOptions }: DirectReviewFormProps)
           </button>
 
           <p className="text-[10px] text-slate-400 text-center mt-1.5 flex items-center justify-center gap-1">
-            <ShieldCheck className="w-3 h-3 text-[#C89B3C]" />
+            <ShieldCheck className="w-3 h-3 text-[#5148E8]" />
             <span>Thank you for sharing your genuine feedback!</span>
           </p>
         </div>

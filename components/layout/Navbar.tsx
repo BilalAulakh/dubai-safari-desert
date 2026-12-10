@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, MessageCircle, ShieldCheck } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, ShieldCheck, ArrowRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config/site";
 import ThemeToggle from "@/components/common/ThemeToggle";
 import AdminLoginModal from "@/components/layout/AdminLoginModal";
@@ -19,63 +19,87 @@ export default function Navbar() {
   const [adminLoginOpen, setAdminLoginOpen] = useState(false);
   const closeAdminLogin = useCallback(() => setAdminLoginOpen(false), []);
   const pathname = usePathname();
-  const isHomePage = pathname === "/";
 
-  const whatsappUrl = createWhatsAppUrl(
-    SITE_CONFIG.contact.whatsapp,
-    SITE_CONFIG.whatsappTemplates.general
-  );
+  const whatsappUrl = createWhatsAppUrl(SITE_CONFIG.contact.whatsapp, SITE_CONFIG.whatsappTemplates.general);
   const phoneHref = `tel:${toInternationalPhone(SITE_CONFIG.contact.phone)}`;
   const primaryLinks = SITE_CONFIG.navLinks.filter((l) => PRIMARY_HREFS.includes(l.href));
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile drawer on route change
+  // Close the mobile menu on navigation
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset UI on navigation
     setIsOpen(false);
   }, [pathname]);
 
-  // Transparent over the homepage hero; a solid night-navy bar everywhere else
-  const isTransparent = isHomePage && !scrolled && !isOpen;
+  // While the menu is open: Escape closes it and the page behind it does not scroll
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen]);
+
+  // Transparent over the homepage hero; a frosted white bar everywhere else and after scrolling
+  const onHero = pathname === "/" && !scrolled && !isOpen;
+
+  const pillLink = `flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-200 ${
+    onHero ? "text-white hover:bg-white/15 hover:text-amber-300" : "text-ink/70 hover:bg-brand-50 hover:text-brand-500 dark:hover:bg-white/10"
+  }`;
 
   return (
     <header
       style={{ viewTransitionName: "site-header" }}
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        isTransparent
-          ? "bg-transparent py-4 sm:py-5"
-          : "bg-dune-900/95 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_-12px_rgba(10,15,36,0.6)] py-2.5 sm:py-3"
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300 ${
+        onHero
+          ? "bg-gradient-to-b from-dune-950/50 to-transparent"
+          : `bg-white/[0.97] backdrop-blur-xl dark:bg-dune-950/95 ${
+              scrolled ? "shadow-[0_10px_30px_-20px_rgba(23,21,46,0.45)]" : ""
+            }`
       }`}
     >
       <div className="container-page">
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex min-h-[4.25rem] items-center justify-between gap-4 py-3 sm:min-h-[4.75rem]">
           {/* Brand */}
           <Link href="/" className="group flex shrink-0 items-center gap-2.5" id="nav-brand-logo" aria-label="Safari Dune Tours Homepage">
             <img
-              src="/images/logo-emblem.svg"
+              src="/images/logo.png"
               alt=""
               width={48}
               height={48}
               className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11"
             />
             <div className="flex flex-col">
-              <span className="font-brand text-[19px] font-semibold leading-none tracking-tight text-sand-50 sm:text-xl">
-                Safari Dune <span className="text-amber-300">Tours</span>
+              <span
+                className={`font-brand text-[19px] font-semibold leading-none tracking-tight transition-colors sm:text-xl ${
+                  onHero ? "text-white" : "text-ink"
+                }`}
+              >
+                Safari Dune <span className={onHero ? "text-amber-300" : "text-brand-500 dark:text-amber-300"}>Tours</span>
               </span>
-              <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.28em] text-amber-300/80 sm:text-[10px]">
+              <span
+                className={`mt-1.5 text-[9px] font-semibold uppercase tracking-[0.28em] transition-colors sm:text-[10px] ${
+                  onHero ? "text-white/70" : "text-muted"
+                }`}
+              >
                 Dubai Desert Safaris
               </span>
             </div>
           </Link>
 
-          {/* Desktop links */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          {/* Desktop links, centred */}
+          <nav className="hidden items-center gap-0.5 lg:flex xl:gap-2" aria-label="Main">
             {primaryLinks.map((link) => {
               const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
@@ -83,10 +107,12 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors duration-200 after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:bg-amber-300 after:transition-transform after:duration-300 ${
-                    isActive
-                      ? "text-amber-300 after:scale-x-100"
-                      : "text-sand-50/85 hover:text-sand-50 after:scale-x-0 hover:after:scale-x-100"
+                  className={`relative whitespace-nowrap px-2 py-2 text-[0.875rem] xl:px-2.5 font-medium tracking-[0.01em] transition-colors duration-200 after:absolute after:inset-x-2 after:-bottom-px xl:after:inset-x-2.5 after:h-[2px] after:origin-center after:rounded-full after:bg-amber-500 after:transition-transform after:duration-300 ${
+                    onHero
+                      ? `${isActive ? "text-white after:scale-x-100" : "text-white/80 after:scale-x-0 hover:text-white hover:after:scale-x-100"}`
+                      : isActive
+                        ? "text-ink after:scale-x-100"
+                        : "text-ink/65 after:scale-x-0 hover:text-ink hover:after:scale-x-100"
                   }`}
                 >
                   {link.label}
@@ -95,49 +121,37 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Desktop actions */}
-          <div className="hidden shrink-0 items-center gap-2 md:flex">
-            <a
-              href={phoneHref}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-sand-50/90 transition-colors hover:text-amber-300 xl:inline-flex"
+          {/* Right side: contact pill, theme, booking */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <div
+              className={`hidden items-center gap-0.5 rounded-full border p-0.5 transition-colors sm:flex ${
+                onHero ? "border-white/25 bg-white/10 backdrop-blur-md" : "border-line bg-white dark:bg-dune-900"
+              }`}
             >
-              <Phone className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              <span>{toInternationalPhone(SITE_CONFIG.contact.phone)}</span>
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-sand-50/85 transition-colors hover:border-amber-300/60 hover:text-amber-300"
-              title="Chat on WhatsApp"
-              aria-label="Chat on WhatsApp"
-            >
-              <MessageCircle className="h-4 w-4" />
-            </a>
-            <ThemeToggle variant="onDark" />
-            <button
-              type="button"
-              onClick={() => setAdminLoginOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-sand-50/85 transition-colors hover:border-amber-300/60 hover:text-amber-300"
-              title="Admin Login"
-              aria-label="Admin Login"
-            >
-              <ShieldCheck className="h-4 w-4" />
-            </button>
-            <Link href="/booking" className="btn-gold btn-sm ml-1" id="nav-book-now-cta">
+              <a href={phoneHref} className={`${pillLink.replace(/^flex /, "")} hidden xl:flex`} title={`Call ${toInternationalPhone(SITE_CONFIG.contact.phone)}`} aria-label="Call us">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={pillLink} title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <ThemeToggle variant={onHero ? "onDark" : "default"} bare />
+              <button type="button" onClick={() => setAdminLoginOpen(true)} className={pillLink} title="Admin Login" aria-label="Admin Login">
+                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <Link href="/booking" className="btn-gold btn-sm hidden rounded-full px-5 md:inline-flex" id="nav-book-now-cta">
               Book Now
             </Link>
-          </div>
-
-          {/* Mobile actions */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle variant="onDark" />
+            {/* Menu button (phones and tablets) */}
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-sand-50 transition-colors hover:border-amber-300/60"
+              className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors lg:hidden ${
+                onHero ? "border-white/25 bg-white/10 text-white backdrop-blur-md" : "border-line bg-white text-ink hover:border-brand-300 hover:text-brand-500 dark:bg-dune-900"
+              }`}
               aria-expanded={isOpen}
-              aria-label="Toggle navigation menu"
+              aria-controls="mobile-menu"
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             >
               {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -145,52 +159,62 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile drawer: full link list */}
-      {isOpen && (
-        <div className="fixed inset-x-0 top-[64px] max-h-[85vh] overflow-y-auto border-b border-amber-500/20 bg-dune-900 px-5 pb-7 pt-3 shadow-2xl sm:top-[70px] lg:hidden">
-          <nav className="flex flex-col" aria-label="Mobile">
-            {SITE_CONFIG.navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`border-b border-white/5 py-3.5 text-lg font-medium transition-colors ${
-                    isActive ? "text-amber-300" : "text-sand-50/90 hover:text-amber-300"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
+      {/* Mobile menu: always in the DOM so it can slide; inert (unfocusable, hidden from screen readers) while closed */}
+      <div
+        id="mobile-menu"
+        inert={!isOpen}
+        className={`absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-line bg-surface px-5 pb-8 pt-2 shadow-[0_30px_50px_-30px_rgba(23,21,46,0.5)] transition-[opacity,transform] duration-300 ease-out-soft lg:hidden ${
+          isOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
+        }`}
+      >
+        <nav className="flex flex-col" aria-label="Mobile">
+          {SITE_CONFIG.navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center justify-between border-b border-line py-3.5 text-lg font-medium transition-colors ${
+                  isActive ? "text-brand-500 dark:text-brand-300" : "text-ink hover:text-brand-500"
+                }`}
+              >
+                {link.label}
+                <ArrowRight className="h-4 w-4 opacity-40" aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </nav>
 
-          <div className="mt-6 flex flex-col gap-3">
-            <Link href="/booking" className="btn-gold btn-lg w-full">
-              Book Your Safari
-            </Link>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-lg w-full">
-              <MessageCircle className="h-4 w-4" />
-              <span>Chat on WhatsApp</span>
-            </a>
-            <a href={phoneHref} className="mt-1 flex items-center justify-center gap-2 text-sm text-sand-400 hover:text-amber-300">
-              <Phone className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              <span>{toInternationalPhone(SITE_CONFIG.contact.phone)}</span>
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                setAdminLoginOpen(true);
-              }}
-              className="flex items-center justify-center gap-2 text-sm text-amber-300 hover:underline"
-            >
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>Admin Login</span>
-            </button>
+        <div className="mt-6 flex flex-col gap-3">
+          <Link href="/booking" className="btn-gold btn-lg w-full">
+            Book Your Safari
+          </Link>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-lg w-full">
+            <MessageCircle className="h-4 w-4" />
+            <span>Chat on WhatsApp</span>
+          </a>
+          <a href={phoneHref} className="mt-1 flex min-h-11 items-center justify-center gap-2 text-sm text-muted hover:text-brand-500">
+            <Phone className="h-4 w-4 text-brand-500" aria-hidden="true" />
+            <span>{toInternationalPhone(SITE_CONFIG.contact.phone)}</span>
+          </a>
+          <div className="flex min-h-11 items-center justify-center gap-3 text-sm text-muted">
+            <span>Theme</span>
+            <ThemeToggle />
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              setAdminLoginOpen(true);
+            }}
+            className="flex min-h-11 items-center justify-center gap-2 text-sm text-muted hover:text-brand-500"
+          >
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+            <span>Admin Login</span>
+          </button>
         </div>
-      )}
+      </div>
 
       <AdminLoginModal open={adminLoginOpen} onClose={closeAdminLogin} />
     </header>

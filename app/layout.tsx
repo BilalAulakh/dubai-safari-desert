@@ -32,7 +32,7 @@ const fontBrand = Playfair_Display({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#101633",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -196,7 +196,7 @@ export default async function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("dsd_theme")||"dark";if(t==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})()`,
+            __html: `(function(){document.documentElement.classList.add("js");try{var t=localStorage.getItem("dsd_theme")||(location.pathname.indexOf("/admin")===0?"dark":"light");if(t==="dark"){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})()`,
           }}
         />
         <script

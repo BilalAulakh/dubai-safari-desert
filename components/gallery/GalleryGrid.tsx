@@ -60,8 +60,8 @@ export default function GalleryGrid({ items, categories: allCategories }: Galler
             onClick={() => setSelectedCategory(cat.id)}
             className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 ${
               selectedCategory === cat.id
-                ? "bg-[#C89B3C] text-[#17120D] shadow-md font-bold"
-                : "bg-white dark:bg-[#241A12] text-[#5E554C] dark:text-[#B8ADA2] hover:text-[#C89B3C] border border-[#C89B3C]/25"
+                ? "bg-[#5148E8] text-white shadow-md font-bold"
+                : "bg-white dark:bg-[#1D1A3A] text-[#5E5B75] dark:text-[#A6A3BE] hover:text-[#5148E8] border border-[#5148E8]/25"
             }`}
           >
             {cat.label}
@@ -75,7 +75,7 @@ export default function GalleryGrid({ items, categories: allCategories }: Galler
           <div
             key={item.id}
             onClick={() => openLightbox(index)}
-            className="group relative h-44 sm:h-60 rounded-2xl overflow-hidden shadow-sm bg-[#17120D] cursor-pointer border border-[#C89B3C]/20 hover:border-[#C89B3C]/60 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+            className="group relative h-44 sm:h-60 rounded-2xl overflow-hidden shadow-sm bg-[#17152E] cursor-pointer border border-[#5148E8]/20 hover:border-[#5148E8]/60 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
           >
             <img
               src={optimizeImageUrl(item.image_url, 600)}
@@ -86,11 +86,11 @@ export default function GalleryGrid({ items, categories: allCategories }: Galler
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#17120D]/90 via-[#17120D]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+            <div className="absolute inset-0 bg-gradient-to-t from-[#17152E]/90 via-[#17152E]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
               <span className="text-xs sm:text-sm font-heading font-bold text-white truncate max-w-[80%]">
                 {item.title}
               </span>
-              <div className="w-8 h-8 rounded-full bg-[#C89B3C] text-[#17120D] flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform duration-200">
+              <div className="w-8 h-8 rounded-full bg-[#5148E8] text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform duration-200">
                 <Maximize2 className="w-4 h-4" />
               </div>
             </div>

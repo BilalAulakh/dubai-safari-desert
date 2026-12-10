@@ -3,7 +3,7 @@ import { Compass, ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center bg-[#FCFBF8] px-4">
+    <div className="min-h-[70vh] flex items-center justify-center bg-[#FFFFFF] px-4">
       <div className="max-w-md w-full text-center space-y-6">
         <div className="w-16 h-16 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto">
           <Compass className="w-8 h-8" />

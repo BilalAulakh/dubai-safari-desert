@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config/site";
-import { createWhatsAppUrl, formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { warnIfStartingPriceDrifts } from "@/lib/data/pricing";
 
-// 4x4 on the dunes at sunset (photo supplied by the owner). The car sits right of centre so
-// the headline lands on open sand; mobile is a portrait crop on the car.
-// Public images are cached by browsers for a week (next.config.ts), so a new photo
-// needs a new filename or visitors keep seeing the old one.
+// Responsive sunset dunes hero image: portrait crop on mobile, landscape srcset on tablets/desktops.
 export const HERO_IMAGE = "/images/hero-sunset-dunes.webp";
 export const HERO_IMAGE_MOBILE = "/images/hero-sunset-dunes-mobile.webp";
+export const HERO_SRCSET =
+  "/images/hero-sunset-dunes-768.webp 768w, /images/hero-sunset-dunes-1280.webp 1280w, /images/hero-sunset-dunes.webp 1672w";
+export const HERO_SIZES = "100vw";
 
 interface HeroSectionProps {
   // From getStartingPrice(): the cheapest active package. Never pass a literal.
@@ -20,50 +20,69 @@ export default async function HeroSection({ startingPrice }: HeroSectionProps) {
   // Dev-only: warns if the price we're about to render isn't the cheapest active package
   await warnIfStartingPriceDrifts(startingPrice, "HeroSection");
 
-  const whatsappUrl = createWhatsAppUrl(SITE_CONFIG.contact.whatsapp, SITE_CONFIG.whatsappTemplates.general);
-
   return (
-    <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-dune-950">
-      {/* 4x4 dune bashing: car on the right, open sky on the left for the copy */}
-      <div className="absolute inset-0 -z-10">
+    <section className="on-dark relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-dune-900 text-white">
+      {/* Photo: full bleed, no fade (it is the LCP image). Light parallax while scrolling; skipped for reduced motion. */}
+      <div className="hero-parallax absolute inset-0 -z-10">
         <picture className="absolute inset-0">
           <source media="(max-width: 767px)" srcSet={HERO_IMAGE_MOBILE} />
           <img
             src={HERO_IMAGE}
-            alt=""
+            srcSet={HERO_SRCSET}
+            sizes={HERO_SIZES}
+            alt="White 4x4 Land Cruiser dune bashing across golden Dubai desert dunes at sunset"
             width={1672}
             height={940}
             fetchPriority="high"
             decoding="async"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-[62%_center] md:object-center"
           />
         </picture>
-        {/* Shade only behind the copy (bottom-left) and under the nav; the car and dunes stay clear */}
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-dune-950/60 via-dune-950/10 to-transparent" />
-        <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-dune-950/45 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-dune-950/55 to-transparent" />
       </div>
+      {/* Whisper-light readability scrim only behind mobile top copy; desktop stays bright & open */}
+      <div
+        className="absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-dune-950/40 via-dune-950/15 to-transparent md:hidden"
+        aria-hidden="true"
+      />
 
-      <div className="container-page pb-24 pt-40 sm:pb-28 lg:pb-32">
-        <div className="max-w-3xl">
-          <h1 className="animate-hero-fade-up font-display text-display font-extrabold text-sand-50 opacity-0 [text-shadow:0_2px_4px_rgb(10_15_36/0.45),0_4px_28px_rgb(10_15_36/0.7)]">
+      {/* Phones: copy sits right under the header, photo shows below. Larger screens: copy at the bottom-left. */}
+      <div className="container-page flex flex-1 flex-col justify-start pb-10 pt-28 sm:pb-14 md:justify-end md:pt-32 lg:pb-16">
+        <div className="max-w-3xl [text-shadow:0_2px_18px_rgb(14_13_31/0.55)]">
+          <p className="animate-hero-fade-up kicker text-[0.6875rem] text-amber-300 opacity-0 before:hidden sm:text-xs">{SITE_CONFIG.tagline}</p>
+
+          <h1 className="animate-hero-fade-up mt-5 font-display text-[clamp(2.25rem,1.45rem+3vw,4.25rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white opacity-0 [animation-delay:90ms]">
             Dubai Desert Safari
             {startingPrice !== null && (
-              // White, not gold: gold text disappears into the sand behind it
-              <span className="mt-1 block font-bold text-white">from {formatPrice(startingPrice)}</span>
+              <span className="mt-2 block text-[0.5em] font-bold leading-tight tracking-[-0.02em] text-amber-300">
+                from {formatPrice(startingPrice)}
+              </span>
             )}
           </h1>
 
-          <div className="animate-hero-fade-up mt-10 flex flex-col gap-3 opacity-0 [animation-delay:200ms] sm:flex-row sm:gap-4">
-            <Link href="/booking" className="btn-gold btn-lg group" id="hero-book-now-cta">
-              <span>Book Now</span>
+          <p className="animate-hero-fade-up mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-white/85 opacity-0 [animation-delay:180ms] sm:text-base">
+            {SITE_CONFIG.description}
+          </p>
+
+          <div className="animate-hero-fade-up mt-8 flex flex-col gap-3 opacity-0 [animation-delay:260ms] sm:flex-row">
+            <Link href="/packages" className="btn-gold group px-6 py-3" id="hero-book-now-cta">
+              <span>Explore Experiences</span>
               <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-luxury-outline btn-lg border-white/60 bg-dune-950/45" id="hero-whatsapp-cta">
-              <MessageCircle className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              <span>WhatsApp Us</span>
-            </a>
+            <Link href="/booking" className="btn-luxury-outline px-6 py-3" id="hero-booking-cta">
+              Book Your Safari
+            </Link>
           </div>
+        </div>
+
+        {/* Scroll cue in the bottom-right corner */}
+        <div className="animate-hero-fade-up mt-12 hidden justify-end opacity-0 [animation-delay:340ms] sm:mt-16 md:flex">
+          <a
+            href="#featured-experiences"
+            className="flex shrink-0 flex-col items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/70 transition-colors hover:text-white"
+          >
+            Scroll
+            <ChevronDown className="animate-scroll-bounce h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

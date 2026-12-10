@@ -11,8 +11,13 @@ import {
   MessageCircle,
   Info,
   Star,
+  Compass,
+  ListChecks,
+  Route,
+  MessageSquareQuote,
+  type LucideIcon,
 } from "lucide-react";
-import { getPackageBySlug, getPackages } from "@/lib/data/store";
+import { getApprovedReviews, getPackageBySlug, getPackages } from "@/lib/data/store";
 import PackageGallery from "@/components/packages/PackageGallery";
 import { formatPrice, createWhatsAppUrl } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/config/site";
@@ -82,9 +87,12 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
 }
 
 // Plain section title used down the left column
-function SectionTitle({ id, children }: { id: string; children: React.ReactNode }) {
+function SectionTitle({ id, icon: Icon, children }: { id: string; icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mb-4 font-display text-xl font-bold leading-tight text-ink">
+    <h2 id={id} className="mb-5 flex items-center gap-3 font-display text-[1.375rem] font-bold leading-tight text-ink">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-white/5 dark:text-brand-300">
+        <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+      </span>
       {children}
     </h2>
   );
@@ -99,7 +107,8 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
     notFound();
   }
 
-  const allPackages = await getPackages();
+  const [allPackages, reviews] = await Promise.all([getPackages(), getApprovedReviews()]);
+  const shownReviews = reviews.slice(0, 3);
 
   // "You may also like": same browsing group first, then anything else, never this package
   const group = PACKAGE_FILTERS.find((f) => f.matches(pkg));
@@ -148,7 +157,7 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
     <div className="bg-page text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(tripJsonLd) }} />
 
-      <div className="container-page pb-12 pt-24 sm:pb-16 sm:pt-28">
+      <div className="container-page pb-12 pt-[100px] sm:pb-16 sm:pt-[108px]">
         {/* ── Header: name and key facts (price lives in the booking panel) ── */}
         <header className="mb-6">
           <Breadcrumbs
@@ -156,29 +165,38 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
             items={[{ label: "Safari Packages", href: "/packages" }, { label: pkg.name }]}
             className="mb-1"
           />
-          <h1 className="font-display text-[clamp(1.5rem,1.3rem+0.9vw,2.125rem)] font-bold leading-tight tracking-tight text-ink">
+          {pkg.badges && pkg.badges.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {pkg.badges.map((b) => (
+                <li key={b} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600 dark:bg-white/5 dark:text-brand-300">
+                  {b}
+                </li>
+              ))}
+            </ul>
+          )}
+          <h1 className="mt-3 font-display text-[clamp(1.75rem,1.35rem+1.5vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-ink">
             {pkg.name}
           </h1>
-          <ul className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          <ul className="mt-3.5 flex flex-wrap items-center gap-2 text-sm font-medium text-ink/80">
             {pkg.rating ? (
-              <li className="inline-flex items-center gap-1.5">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 dark:bg-dune-900">
+                <Star className="h-4 w-4 fill-brand-400 text-brand-400" aria-hidden="true" />
                 <span className="font-semibold text-ink">{pkg.rating.toFixed(1)}</span>
                 {pkg.review_count ? <span>({pkg.review_count} reviews)</span> : null}
               </li>
             ) : null}
-            <li className="inline-flex items-center gap-1.5">
-              <Clock className="h-4 w-4 text-amber-500" aria-hidden="true" />
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 dark:bg-dune-900">
+              <Clock className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               {pkg.duration}
             </li>
             {includesPickup && (
-              <li className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 dark:bg-dune-900">
+                <MapPin className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
                 Hotel pickup included
               </li>
             )}
-            <li className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-amber-500" aria-hidden="true" />
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 dark:bg-dune-900">
+              <ShieldCheck className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               Pay on the day
             </li>
           </ul>
@@ -192,13 +210,13 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
             <div className="mt-8 divide-y divide-line [&>*]:py-8 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
               {/* Overview + highlights */}
               <section aria-labelledby="overview-heading">
-                <SectionTitle id="overview-heading">About this experience</SectionTitle>
+                <SectionTitle id="overview-heading" icon={Compass}>About this experience</SectionTitle>
                 <p className="whitespace-pre-line text-[0.9375rem] leading-relaxed text-ink/80">{pkg.description}</p>
                 {pkg.highlights && pkg.highlights.length > 0 && (
                   <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                     {pkg.highlights.map((h) => (
                       <li key={h} className={`${listItem} text-ink/85`}>
-                        <Star className="mt-1 h-4 w-4 shrink-0 fill-amber-400 text-amber-400" aria-hidden="true" />
+                        <Star className="mt-1 h-4 w-4 shrink-0 fill-brand-400 text-brand-400" aria-hidden="true" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -208,23 +226,27 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
 
               {/* Included / not included side by side */}
               <section aria-labelledby="included-heading">
-                <SectionTitle id="included-heading">What&apos;s included</SectionTitle>
+                <SectionTitle id="included-heading" icon={ListChecks}>What&apos;s included</SectionTitle>
                 <div className={`grid gap-8 ${pkg.exclusions.length > 0 ? "sm:grid-cols-2" : ""}`}>
                   <ul className="space-y-2.5">
                     {pkg.inclusions.map((item) => (
                       <li key={item} className={`${listItem} text-ink/85`}>
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white">
+                          <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                        </span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                   {pkg.exclusions.length > 0 && (
                     <div>
-                      <h3 className="mb-2.5 text-sm font-semibold text-muted">Not included</h3>
+                      <h3 className="mb-3 text-sm font-bold uppercase tracking-[0.08em] text-muted">Not included</h3>
                       <ul className="space-y-2.5">
                         {pkg.exclusions.map((item) => (
                           <li key={item} className={`${listItem} text-muted`}>
-                            <X className="mt-1 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-alt text-muted ring-1 ring-line">
+                              <X className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
+                            </span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -237,16 +259,16 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
               {/* Itinerary */}
               {pkg.itinerary && pkg.itinerary.length > 0 && (
                 <section aria-labelledby="itinerary-heading">
-                  <SectionTitle id="itinerary-heading">Itinerary</SectionTitle>
+                  <SectionTitle id="itinerary-heading" icon={Route}>Itinerary</SectionTitle>
                   <ol role="list">
                     {pkg.itinerary.map((step, index) => (
                       <li key={index} className="relative flex gap-4 pb-6 last:pb-0">
                         {/* Line linking this step to the next one (none after the last) */}
                         {index < pkg.itinerary.length - 1 && (
-                          <span className="absolute bottom-0 left-[15px] top-9 w-0.5 bg-amber-500/25" aria-hidden="true" />
+                          <span className="absolute bottom-0 left-[15px] top-9 w-0.5 bg-brand-100 dark:bg-white/10" aria-hidden="true" />
                         )}
                         <span
-                          className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-500 text-sm font-bold text-dune-950"
+                          className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-white shadow-cta"
                           aria-hidden="true"
                         >
                           {index + 1}
@@ -272,11 +294,11 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
               {/* Good to know: pickup, notes, cancellation */}
               {(pkg.pickup_info || (pkg.know_before_you_go && pkg.know_before_you_go.length > 0) || pkg.cancellation_policy) && (
                 <section aria-labelledby="info-heading">
-                  <SectionTitle id="info-heading">Good to know</SectionTitle>
+                  <SectionTitle id="info-heading" icon={Info}>Good to know</SectionTitle>
                   <ul className="space-y-3">
                     {pkg.pickup_info && (
                       <li className={`${listItem} text-ink/85`}>
-                        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
                         <span>
                           <span className="font-semibold text-ink">Pickup: </span>
                           {pkg.pickup_info}
@@ -285,13 +307,13 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
                     )}
                     {(pkg.know_before_you_go || []).map((note) => (
                       <li key={note} className={`${listItem} text-ink/85`}>
-                        <Info className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                        <Info className="mt-0.5 h-5 w-5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
                         <span>{note}</span>
                       </li>
                     ))}
                     {pkg.cancellation_policy && (
                       <li className={`${listItem} text-ink/85`}>
-                        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" aria-hidden="true" />
+                        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
                         <span>
                           <span className="font-semibold text-ink">Cancellation: </span>
                           {pkg.cancellation_policy}
@@ -306,6 +328,45 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
                 </section>
               )}
 
+              {/* Guest reviews: the same approved reviews shown on the homepage */}
+              {shownReviews.length > 0 && (
+                <section aria-labelledby="reviews-heading">
+                  <SectionTitle id="reviews-heading" icon={MessageSquareQuote}>
+                    Stories from the dunes
+                  </SectionTitle>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {shownReviews.map((rev) => (
+                      <figure key={rev.id} className="flex flex-col rounded-2xl border border-line bg-white p-5 dark:bg-dune-900">
+                        <div className="flex items-center gap-0.5" aria-label={`${rev.rating} out of 5 stars`}>
+                          {[...Array(5)].map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`h-4 w-4 ${i < rev.rating ? "fill-brand-400 text-brand-400" : "text-line"}`}
+                              aria-hidden="true"
+                            />
+                          ))}
+                        </div>
+                        <blockquote className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-ink/85">
+                          &ldquo;{rev.comment}&rdquo;
+                        </blockquote>
+                        <figcaption className="mt-4 flex items-center gap-3 border-t border-line pt-4">
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500 text-sm font-semibold text-white">
+                            {rev.customer_name.trim().charAt(0).toUpperCase()}
+                          </span>
+                          <span>
+                            <span className="block text-sm font-semibold text-ink">{rev.customer_name}</span>
+                            {rev.country && <span className="block text-xs text-muted">{rev.country}</span>}
+                          </span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <Link href="/reviews" className="link-arrow mt-5 min-h-11">
+                    <span>Read all guest reviews</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </section>
+              )}
             </div>
           </div>
 
@@ -325,16 +386,16 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
             <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="kicker">Keep exploring</p>
-                <h2 id="related-heading" className="mt-2 font-display text-[clamp(1.5rem,1.35rem+0.6vw,1.875rem)] font-bold text-ink">
+                <h2 id="related-heading" className="mt-3 font-display text-h2 font-extrabold text-ink">
                   You may also like
                 </h2>
               </div>
-              <Link href="/packages" className="link-arrow min-h-11 shrink-0">
+              <Link href="/packages" className="btn-outline shrink-0 self-start sm:self-auto">
                 <span>View all packages</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
               {related.map((p) => (
                 <PackageCard key={p.id} pkg={toPackageCardData(p)} />
               ))}

@@ -1,8 +1,6 @@
-import { Compass, Send, Sun, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Compass, Send, Sun, CheckCircle2 } from "lucide-react";
 import ScrollReveal from "@/components/common/ScrollReveal";
-
-// Step accents run from afternoon gold to dusk, like the evening in the dunes
-const STEP_COLORS = ["#E9A64B", "#E3833A", "#D9542A", "#B35A6B"];
 
 export default function HowItWorks() {
   const steps = [
@@ -33,56 +31,52 @@ export default function HowItWorks() {
   ];
 
   return (
-    // Always night navy: the dark band between the light package and review sections
-    <section className="section-y relative overflow-hidden bg-dune-900 text-sand-50 dark:bg-dune-950">
-      {/* Soft dune-gold glow, decorative only */}
-      <div
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-240 -translate-x-1/2 rounded-full bg-amber-500/10 blur-3xl"
-        aria-hidden="true"
-      />
-
+    <section className="section-y relative overflow-hidden bg-surface-alt" aria-labelledby="how-heading">
       <div className="container-page relative">
         <ScrollReveal>
-          <div className="mx-auto mb-14 max-w-2xl text-center">
-            <p className="kicker justify-center text-amber-300 after:h-px after:w-8 after:bg-current after:opacity-70 after:content-['']">
-              Seamless &amp; Card-Free
-            </p>
-            <h2 className="mt-5 font-display text-h2 font-bold">
-              How your desert safari <span className="italic text-amber-300">works</span>
+          <div className="mx-auto mb-14 max-w-2xl text-center lg:mb-16">
+            <p className="kicker justify-center after:h-px after:w-8 after:bg-amber-500 after:content-['']">Seamless &amp; Card-Free</p>
+            <h2 id="how-heading" className="mt-5 font-display text-h2 font-extrabold text-ink">
+              How your desert safari <span className="gold-text-gradient">works</span>
             </h2>
-            <p className="mt-5 text-body-lg text-sand-400">
+            <p className="mt-5 text-body-lg text-muted">
               Reserve your Dubai desert adventure in 4 simple steps, with no upfront payment.
             </p>
           </div>
         </ScrollReveal>
 
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        {/* A timeline: numbered stops joined by a fine line (across on desktop, down on phones) */}
+        <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <span className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-gradient-to-r from-amber-500/0 via-amber-500/60 to-amber-500/0 lg:block" aria-hidden="true" />
           {steps.map((item, index) => {
             const Icon = item.icon;
-            const color = STEP_COLORS[index];
             return (
-              <li key={item.step}>
-                <ScrollReveal delay={index * 100}>
-                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/3 p-6 transition-colors duration-300 hover:border-white/20 hover:bg-white/6 lg:p-7">
-                    {/* Colour bar along the top edge */}
-                    <span className="absolute inset-x-0 top-0 h-0.75" style={{ backgroundColor: color }} aria-hidden="true" />
-                    <div className="flex items-center justify-between">
-                      <span
-                        className="flex h-11 w-11 items-center justify-center rounded-xl"
-                        style={{ backgroundColor: `${color}22`, color }}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
+              <li key={item.step} className="relative">
+                <ScrollReveal delay={index * 110} className="h-full">
+                  <div className="flex gap-5 lg:flex-col lg:items-center lg:text-center">
+                    <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-brand-500 shadow-card ring-1 ring-line dark:bg-dune-900 dark:text-brand-300">
+                      <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+                      <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-dune-900 text-[0.6875rem] font-bold text-amber-300 dark:bg-amber-500 dark:text-dune-900">
+                        {index + 1}
                       </span>
-                      <span className="font-display text-4xl font-semibold leading-none text-white/10">{item.step}</span>
+                    </span>
+                    <div className="lg:mt-6">
+                      <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
+                      <p className="mt-2 text-small leading-relaxed text-muted lg:mx-auto lg:max-w-[16rem]">{item.description}</p>
                     </div>
-                    <h3 className="mt-6 font-display text-h3 font-bold">{item.title}</h3>
-                    <p className="mt-2.5 text-small leading-relaxed text-sand-400">{item.description}</p>
                   </div>
                 </ScrollReveal>
               </li>
             );
           })}
         </ol>
+
+        <div className="mt-14 text-center">
+          <Link href="/booking" className="btn-gold btn-lg group">
+            <span>Book Your Safari</span>
+            <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

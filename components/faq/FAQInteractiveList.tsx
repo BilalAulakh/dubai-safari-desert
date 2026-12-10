@@ -47,7 +47,7 @@ export default function FAQInteractiveList({ faqs, whatsappUrl }: FAQInteractive
           placeholder="Search a question (e.g. pickup, clothing, kids)..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-[#0F1624] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all shadow-sm"
+          className="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-[#17152E] border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all shadow-sm"
         />
         <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
       </div>
@@ -73,7 +73,7 @@ export default function FAQInteractiveList({ faqs, whatsappUrl }: FAQInteractive
       {/* FAQ List */}
       <div className="pt-4">
         {filteredFaqs.length === 0 ? (
-          <div className="text-center py-12 bg-white dark:bg-[#0F1624] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm">
+          <div className="text-center py-12 bg-white dark:bg-[#17152E] rounded-2xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm">
             <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
               No questions found matching &ldquo;{searchTerm}&rdquo;.
             </p>
@@ -94,7 +94,7 @@ export default function FAQInteractiveList({ faqs, whatsappUrl }: FAQInteractive
               return (
                 <div
                   key={faq.id}
-                  className="rounded-2xl border border-amber-900/10 dark:border-white/10 bg-white dark:bg-[#0F1624] overflow-hidden shadow-sm transition-all"
+                  className="rounded-2xl border border-amber-900/10 dark:border-white/10 bg-white dark:bg-[#17152E] overflow-hidden shadow-sm transition-all"
                 >
                   <button
                     type="button"

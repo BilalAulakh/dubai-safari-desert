@@ -39,11 +39,11 @@ export default function PackageGallery({ all, name }: PackageGalleryProps) {
 
   const thumbs = all.slice(1, 3);
   const tile =
-    "group/photo relative block h-full w-full overflow-hidden rounded-xl bg-dune-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-page";
+    "group/photo relative block h-full w-full overflow-hidden rounded-2xl bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-page";
   const img =
     "absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-[var(--ease-out-soft)] motion-safe:group-hover/photo:scale-[1.04]";
   const morePill = (
-    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-dune-950/75 px-3 py-1 text-xs font-semibold text-sand-50 backdrop-blur-md">
+    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand-600 shadow-sm backdrop-blur-md">
       <Expand className="h-3.5 w-3.5" aria-hidden="true" />
       {all.length} photos
     </span>

@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   url: "https://safaridunetours.com",
   ogImage: "https://safaridunetours.com/images/og-image.jpg",
   logo: "/images/logo.png",
-  logoEmblem: "/images/logo-emblem.svg",
+  logoEmblem: "/images/logo-emblem.png",
   
   // Brand Color Palette
   colors: {
@@ -20,8 +20,8 @@ export const SITE_CONFIG = {
   
   // Centralized Business Contact
   contact: {
-    phone: "00971569137131",
-    whatsapp: "00971569137131",
+    phone: "+971569137131",
+    whatsapp: "+971569137131",
     email: "infoaboutsafaridunetour@gmail.com",
     address: "Dubai, United Arab Emirates",
     supportHours: "Open Daily: 08:00 AM – 11:00 PM (GST)",
@@ -54,8 +54,8 @@ export const SITE_CONFIG = {
   },
 
   social: {
-    instagram: "https://instagram.com/safaridunetours",
-    facebook: "https://facebook.com/safaridunetours",
+    instagram: "https://www.instagram.com/safaridunetour/",
+    facebook: "https://www.facebook.com/profile.php?id=61597225893442",
     tripadvisor: "https://tripadvisor.com",
   },
 

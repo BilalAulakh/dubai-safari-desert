@@ -19,12 +19,12 @@ export default function StickyBookingBar({ pkg }: StickyBookingBarProps) {
   // Tablet only: desktop has the sticky calculator beside the content and phones have the
   // site-wide bottom bar, so showing it there would cover the page or stack two bars
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 hidden border-t border-amber-500/20 bg-dune-900/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:block lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 hidden border-t border-line bg-white/95 px-4 py-3 shadow-[0_-12px_30px_-18px_rgba(23,18,13,0.45)] backdrop-blur-md dark:bg-dune-950/95 sm:block lg:hidden">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-sand-50">{pkg.name}</p>
-          <p className="text-xs text-sand-400">
-            From <span className="font-heading text-lg font-semibold text-amber-300">AED {pkg.price}</span>{" "}
+          <p className="truncate text-sm font-semibold text-ink">{pkg.name}</p>
+          <p className="text-xs text-muted">
+            From <span className="font-heading text-lg font-extrabold text-brand-600 dark:text-brand-300">AED {pkg.price}</span>{" "}
             {pkg.per_unit || "per person"}
           </p>
         </div>

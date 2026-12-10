@@ -74,20 +74,20 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
   const whatsappInquiryUrl = createWhatsAppUrl(SITE_CONFIG.contact.whatsapp, inquiryMessage);
 
   const stepperClass =
-    "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-all duration-200 hover:border-amber-500 hover:bg-amber-500/8 hover:text-accent active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-transparent disabled:hover:text-ink";
+    "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-all duration-200 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-white/5 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line disabled:hover:bg-transparent disabled:hover:text-ink";
   const labelClass = "flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted";
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-card">
+    <div className="overflow-hidden rounded-[1.25rem] border border-line bg-surface shadow-[0_24px_60px_-30px_rgba(23,18,13,0.45)]">
       {/* Price header */}
-      <div className="border-b border-line px-5 py-4">
+      <div className="border-b border-line bg-gradient-to-br from-brand-50 to-white px-5 py-5 dark:from-dune-850 dark:to-dune-900">
         <p className="flex items-baseline gap-2 text-sm text-muted">
           From
           {pkg.original_price && pkg.original_price > pkg.price && (
             <span className="line-through">AED {pkg.original_price}</span>
           )}
         </p>
-        <p className="mt-0.5 font-heading text-[1.75rem] font-bold leading-tight tracking-tight text-ink">
+        <p className="mt-0.5 font-heading text-[2rem] font-extrabold leading-tight tracking-tight text-brand-600 dark:text-brand-300">
           AED {pkg.price}
           <span className="ml-1.5 text-sm font-normal tracking-normal text-muted">{pkg.per_unit || "per person"}</span>
         </p>
@@ -98,11 +98,11 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
         <div role="group" aria-labelledby={guestsLabelId}>
           <div className="mb-2 flex items-center justify-between gap-2">
             <span id={guestsLabelId} className={labelClass}>
-              <Users className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              <Users className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               {isPerVehicle ? "Vehicles" : "Guests"}
             </span>
             {discountPercent > 0 && !isPrivate && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-2.5 py-0.5 text-xs font-semibold text-accent">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-600 dark:bg-white/5 dark:text-brand-300">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 Group rate −{discountPercent}%
               </span>
@@ -141,7 +141,7 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
         {!isPerVehicle && (
           <div role="group" aria-labelledby={vehicleLabelId}>
             <span id={vehicleLabelId} className={`${labelClass} mb-2`}>
-              <Car className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              <Car className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               Vehicle
             </span>
             <div className="grid grid-cols-2 gap-1 rounded-full bg-surface-alt p-1">
@@ -152,7 +152,7 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
                   onClick={() => setVehicleType(type)}
                   aria-pressed={vehicleType === type}
                   className={`min-h-10 rounded-full px-3 text-sm font-semibold transition-all duration-200 ${
-                    vehicleType === type ? "bg-dune-900 text-amber-300 shadow-sm" : "text-muted hover:text-ink"
+                    vehicleType === type ? "bg-brand-500 text-white shadow-cta" : "text-muted hover:text-ink"
                   }`}
                 >
                   {type === "sharing" ? "Sharing 4x4" : "Private 4x4"}
@@ -168,7 +168,7 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
         )}
 
         {/* Estimate with its breakdown */}
-        <div className="rounded-xl bg-surface-alt p-4" aria-live="polite">
+        <div className="rounded-xl bg-brand-50 p-4 dark:bg-white/5" aria-live="polite">
           <dl className="space-y-1.5 text-sm">
             {isPrivate ? (
               <div className="flex justify-between gap-3">
@@ -195,7 +195,7 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
             )}
           </dl>
 
-          <div className="mt-3 flex items-end justify-between gap-3 border-t border-line pt-3">
+          <div className="mt-3 flex items-end justify-between gap-3 border-t border-brand-100 pt-3 dark:border-white/10">
             <div>
               <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-muted">Estimated total</span>
               {totalSavings > 0 && <span className="mt-0.5 block text-sm text-muted line-through">AED {originalTotal}</span>}
@@ -227,7 +227,7 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
         </div>
 
         <p className="flex items-center justify-center gap-2 text-center text-sm text-muted">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />
+          <ShieldCheck className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-300" aria-hidden="true" />
           No advance payment. Pay on the day.
         </p>
       </div>

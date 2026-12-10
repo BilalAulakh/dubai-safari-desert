@@ -48,7 +48,8 @@ export function isPackageFilterId(value: string | null): value is PackageFilterI
 // Reorder or swap slugs here; no JSX changes needed. `slugs` come first; if any are
 // missing or inactive (e.g. deleted in admin), the group is topped up from its `fill`
 // filters up to `max` cards so the grid never shows a gap.
-export const HOMEPAGE_GROUP_SIZE = 3;
+// Two per group (three for the first) keeps the homepage to 7 cards; the full list lives on /packages.
+export const HOMEPAGE_GROUP_SIZE = 2;
 
 export interface HomepageGroup {
   title: string;
@@ -62,6 +63,7 @@ export const HOMEPAGE_PACKAGE_GROUPS: HomepageGroup[] = [
     title: "Classic Desert Safaris",
     slugs: ["evening-desert-safari", "morning-desert-safari", "buy-1-get-1-free-desert-safari"],
     fill: ["classic", "overnight"],
+    max: 3, // the first is the wide lead card; with 2 + 2 below, the homepage shows 7: one lead card and two rows of three
   },
   {
     title: "Private & VIP",
@@ -72,6 +74,5 @@ export const HOMEPAGE_PACKAGE_GROUPS: HomepageGroup[] = [
     title: "Quad Bikes & Dune Buggies",
     slugs: [],
     fill: ["adrenaline"],
-    max: 9,
   },
 ];

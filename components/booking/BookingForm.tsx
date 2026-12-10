@@ -115,7 +115,7 @@ export default function BookingForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="bg-white dark:bg-[#241A12] rounded-3xl p-7 sm:p-12 border border-[#C89B3C]/20 shadow-2xl space-y-9 transition-colors duration-200"
+      className="bg-white dark:bg-[#1D1A3A] rounded-3xl p-7 sm:p-12 border border-[#5148E8]/20 shadow-2xl space-y-9 transition-colors duration-200"
       id="safari-booking-form"
     >
       {submitError && (
@@ -135,23 +135,23 @@ export default function BookingForm({
 
       {/* 1. Safari Selection */}
       <div className="space-y-4">
-        <h3 className="font-heading text-xl font-bold text-[#17120D] dark:text-[#FBF7F0] flex items-center gap-3 pb-3 border-b border-[#C89B3C]/15">
-          <span className="w-7 h-7 rounded-full bg-[#C89B3C] text-[#17120D] text-xs font-bold flex items-center justify-center shrink-0">
+        <h3 className="font-heading text-xl font-bold text-[#17152E] dark:text-[#F7F6FB] flex items-center gap-3 pb-3 border-b border-[#5148E8]/15">
+          <span className="w-7 h-7 rounded-full bg-[#5148E8] text-white text-xs font-bold flex items-center justify-center shrink-0">
             1
           </span>
           <span>Choose Safari Package</span>
         </h3>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
             Selected Safari Experience *
           </label>
           <select
             {...register("package_id")}
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all cursor-pointer"
+            className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all cursor-pointer"
           >
             {packages.map((pkg) => (
-              <option key={pkg.id} value={pkg.id} className="bg-white dark:bg-[#17120D]">
+              <option key={pkg.id} value={pkg.id} className="bg-white dark:bg-[#17152E]">
                 {pkg.name} — AED {pkg.price} {pkg.per_unit ? `(${pkg.per_unit})` : "/ guest"}
               </option>
             ))}
@@ -164,8 +164,8 @@ export default function BookingForm({
 
       {/* 2. Date & Party Size */}
       <div className="space-y-4">
-        <h3 className="font-heading text-xl font-bold text-[#17120D] dark:text-[#FBF7F0] flex items-center gap-3 pb-3 border-b border-[#C89B3C]/15">
-          <span className="w-7 h-7 rounded-full bg-[#C89B3C] text-[#17120D] text-xs font-bold flex items-center justify-center shrink-0">
+        <h3 className="font-heading text-xl font-bold text-[#17152E] dark:text-[#F7F6FB] flex items-center gap-3 pb-3 border-b border-[#5148E8]/15">
+          <span className="w-7 h-7 rounded-full bg-[#5148E8] text-white text-xs font-bold flex items-center justify-center shrink-0">
             2
           </span>
           <span>Date & Number of Guests</span>
@@ -173,14 +173,14 @@ export default function BookingForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Safari Date *
             </label>
             <input
               type="date"
               min={minDateString}
               {...register("booking_date")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
             {errors.booking_date && (
               <p className="mt-1.5 text-xs text-rose-500">{errors.booking_date.message}</p>
@@ -188,7 +188,7 @@ export default function BookingForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Adults (Age 10+) *
             </label>
             <input
@@ -196,7 +196,7 @@ export default function BookingForm({
               min="1"
               max="50"
               {...register("adults", { valueAsNumber: true })}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
             {errors.adults && (
               <p className="mt-1.5 text-xs text-rose-500">{errors.adults.message}</p>
@@ -204,7 +204,7 @@ export default function BookingForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Children (Age 3-9)
             </label>
             <input
@@ -212,7 +212,7 @@ export default function BookingForm({
               min="0"
               max="30"
               {...register("children", { valueAsNumber: true })}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
             {errors.children && (
               <p className="mt-1.5 text-xs text-rose-500">{errors.children.message}</p>
@@ -223,8 +223,8 @@ export default function BookingForm({
 
       {/* 3. Customer Details */}
       <div className="space-y-4">
-        <h3 className="font-heading text-xl font-bold text-[#17120D] dark:text-[#FBF7F0] flex items-center gap-3 pb-3 border-b border-[#C89B3C]/15">
-          <span className="w-7 h-7 rounded-full bg-[#C89B3C] text-[#17120D] text-xs font-bold flex items-center justify-center shrink-0">
+        <h3 className="font-heading text-xl font-bold text-[#17152E] dark:text-[#F7F6FB] flex items-center gap-3 pb-3 border-b border-[#5148E8]/15">
+          <span className="w-7 h-7 rounded-full bg-[#5148E8] text-white text-xs font-bold flex items-center justify-center shrink-0">
             3
           </span>
           <span>Contact Information</span>
@@ -232,14 +232,14 @@ export default function BookingForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Full Name *
             </label>
             <input
               type="text"
               placeholder="e.g. John Doe"
               {...register("customer_name")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
             {errors.customer_name && (
               <p className="mt-1.5 text-xs text-rose-500">{errors.customer_name.message}</p>
@@ -247,14 +247,14 @@ export default function BookingForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               WhatsApp / Phone Number *
             </label>
             <input
               type="tel"
               placeholder="e.g. +971 50 123 4567"
               {...register("phone")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
             {errors.phone && (
               <p className="mt-1.5 text-xs text-rose-500">{errors.phone.message}</p>
@@ -262,14 +262,14 @@ export default function BookingForm({
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Email Address *
             </label>
             <input
               type="email"
               placeholder="e.g. john@example.com"
               {...register("email")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
             {errors.email && (
               <p className="mt-1.5 text-xs text-rose-500">{errors.email.message}</p>
@@ -280,8 +280,8 @@ export default function BookingForm({
 
       {/* 4. Pickup Location */}
       <div className="space-y-4">
-        <h3 className="font-heading text-xl font-bold text-[#17120D] dark:text-[#FBF7F0] flex items-center gap-3 pb-3 border-b border-[#C89B3C]/15">
-          <span className="w-7 h-7 rounded-full bg-[#C89B3C] text-[#17120D] text-xs font-bold flex items-center justify-center shrink-0">
+        <h3 className="font-heading text-xl font-bold text-[#17152E] dark:text-[#F7F6FB] flex items-center gap-3 pb-3 border-b border-[#5148E8]/15">
+          <span className="w-7 h-7 rounded-full bg-[#5148E8] text-white text-xs font-bold flex items-center justify-center shrink-0">
             4
           </span>
           <span>Pickup Details</span>
@@ -289,15 +289,15 @@ export default function BookingForm({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Pickup Area in Dubai *
             </label>
             <select
               {...register("pickup_location")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all cursor-pointer"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all cursor-pointer"
             >
               {pickupLocations.map((loc) => (
-                <option key={loc.id} value={loc.name} className="bg-white dark:bg-[#17120D]">
+                <option key={loc.id} value={loc.name} className="bg-white dark:bg-[#17152E]">
                   {loc.name}
                 </option>
               ))}
@@ -308,35 +308,35 @@ export default function BookingForm({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Hotel Name or Apartment Building
             </label>
             <input
               type="text"
               placeholder="e.g. Hilton Dubai Creek, Room 402"
               {...register("hotel_name")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2] mb-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE] mb-2">
               Special Requests / Dietary Preferences (Optional)
             </label>
             <textarea
               rows={3}
               placeholder="e.g. Vegetarian food preference, infant car seat, anniversary celebration."
               {...register("special_requests")}
-              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/20 bg-[#FBF7F0]/60 dark:bg-[#17120D]/70 text-[#17120D] dark:text-[#FBF7F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all resize-none"
+              className="w-full px-4 py-3.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/20 bg-[#F7F6FB]/60 dark:bg-[#17152E]/70 text-[#17152E] dark:text-[#F7F6FB] text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all resize-none"
             />
           </div>
         </div>
       </div>
 
       {/* Summary Box & Submit Button */}
-      <div className="p-7 rounded-2xl bg-[#F5EEE3] dark:bg-[#1D150E] border border-[#C89B3C]/25 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div className="p-7 rounded-2xl bg-[#F2F0F9] dark:bg-[#141228] border border-[#5148E8]/25 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#5E554C] dark:text-[#B8ADA2]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE]">
             Estimated Safari Total (Flexible Group Pricing)
           </span>
           <div className="flex items-baseline gap-2.5 mt-1">
@@ -345,10 +345,10 @@ export default function BookingForm({
                 {formatPrice(standardTotalAED)}
               </span>
             )}
-            <span className="font-heading text-2xl sm:text-3xl font-bold text-[#17120D] dark:text-[#FBF7F0]">
+            <span className="font-heading text-2xl sm:text-3xl font-bold text-[#17152E] dark:text-[#F7F6FB]">
               {formatPrice(estimatedTotalAED)}
             </span>
-            <span className="text-xs text-[#5E554C] dark:text-[#B8ADA2]">
+            <span className="text-xs text-[#5E5B75] dark:text-[#A6A3BE]">
               ({adultsCount} Adult{adultsCount > 1 ? "s" : ""}{childrenCount > 0 ? `, ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""})
             </span>
           </div>

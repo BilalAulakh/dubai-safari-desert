@@ -24,7 +24,7 @@ export default function FloatingWhatsApp() {
       <div className={`${packageSlug ? "hidden lg:flex" : "hidden sm:flex"} fixed bottom-5 right-5 z-50 flex-col items-end gap-2 pointer-events-none`}>
         {/* Sticky WhatsApp Button */}
         <div className="pointer-events-auto flex items-center group">
-          <span className="mr-2.5 px-3 py-1 text-xs font-semibold rounded-full bg-dune-900/95 text-amber-300 border border-amber-500/30 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap backdrop-blur-md">
+          <span className="mr-2.5 px-3 py-1 text-xs font-semibold rounded-full bg-white text-ink border border-line shadow-xl dark:bg-dune-900 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap backdrop-blur-md">
             WhatsApp Us
           </span>
 
@@ -47,7 +47,7 @@ export default function FloatingWhatsApp() {
       </div>
 
       {/* Mobile Sticky Bottom Conversion Bar */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-50 flex items-center justify-center gap-2 border-t border-amber-500/25 bg-dune-900/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-md">
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-50 flex items-center justify-center gap-2 border-t border-line bg-white/95 px-3 dark:bg-dune-950/95 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-md">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -60,7 +60,7 @@ export default function FloatingWhatsApp() {
 
         <Link
           href={bookingHref}
-          className="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-br from-gold-300 to-gold-500 px-3 text-small font-bold text-dune-950 shadow-md transition-transform hover:from-gold-400 hover:to-gold-700 active:scale-95"
+          className="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-3 text-small font-bold text-white shadow-cta transition-transform active:scale-95"
         >
           <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Book Now</span>

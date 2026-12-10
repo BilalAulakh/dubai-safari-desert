@@ -37,39 +37,47 @@ export default function FeaturedPackages({ packages }: FeaturedPackagesProps) {
     homepagePackages.push(...groupPackages);
   }
 
+  const [lead, ...rest] = homepagePackages;
+
   return (
-    <section className="section-y overflow-hidden bg-surface-alt" id="packages">
+    <section className="section-y overflow-hidden bg-surface-alt" id="featured-experiences" aria-labelledby="experiences-heading">
+      {/* Old in-page anchor kept for any existing #packages links */}
+      <span id="packages" className="sr-only" />
       <div className="container-page">
         <ScrollReveal>
-          <div className="mx-auto mb-12 max-w-2xl text-center lg:mb-16">
-            <p className="kicker justify-center after:h-px after:w-8 after:bg-current after:opacity-70 after:content-['']">
-              Curated Safari Experiences
-            </p>
-            <h2 className="mt-5 font-display text-h2 font-bold text-ink">
-              Dubai Desert Safari <span className="italic text-accent">Experiences</span>
-            </h2>
-            <p className="mt-5 text-body-lg text-muted">
-              Discover Dubai&apos;s golden dunes with thrilling dune bashing, quad biking, dune buggy rides, and unforgettable
-              evenings at a traditional Bedouin desert camp.
-            </p>
+          <div className="mb-12 flex flex-col justify-between gap-6 lg:mb-14 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="kicker">Curated Safari Experiences</p>
+              <h2 id="experiences-heading" className="mt-5 font-display text-h2 font-extrabold text-ink">
+                Dubai Desert Safari <span className="gold-text-gradient">Experiences</span>
+              </h2>
+              <p className="mt-5 text-body-lg text-muted">
+                Discover Dubai&apos;s golden dunes with thrilling dune bashing, quad biking, dune buggy rides, and unforgettable
+                evenings at a traditional Bedouin desert camp.
+              </p>
+            </div>
+            <Link href="/packages" className="btn-outline group shrink-0 self-start lg:self-auto">
+              <span>View all packages</span>
+              <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+            </Link>
           </div>
         </ScrollReveal>
 
-        {/* One continuous grid, in group order: full-width on mobile, two columns on tablet, three on desktop */}
-        {homepagePackages.length > 0 && (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {homepagePackages.map((pkg, i) => (
-              <PackageCard key={pkg.id} pkg={toPackageCardData(pkg)} priority={i < 3} />
+        {/* Lead experience as a wide photo card, then the rest in rows of three (two on tablets) */}
+        {lead && (
+          <ScrollReveal>
+            <PackageCard pkg={toPackageCardData(lead)} priority variant="feature" />
+          </ScrollReveal>
+        )}
+        {rest.length > 0 && (
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:mt-7 lg:grid-cols-3 lg:gap-7">
+            {rest.map((pkg, i) => (
+              <ScrollReveal key={pkg.id} delay={(i % 3) * 90} className="h-full">
+                <PackageCard pkg={toPackageCardData(pkg)} />
+              </ScrollReveal>
             ))}
           </div>
         )}
-
-        <div className="mt-12 text-center lg:mt-16">
-          <Link href="/packages" className="btn-outline btn-lg group">
-            <span>View all packages</span>
-            <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
-        </div>
       </div>
     </section>
   );

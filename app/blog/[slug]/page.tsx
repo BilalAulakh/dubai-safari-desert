@@ -110,7 +110,7 @@ export default async function SingleBlogPostPage({ params }: BlogPostPageProps) 
           name: "Safari Dune Tours",
           logo: {
             "@type": "ImageObject",
-            url: "https://safaridunetours.com/icon.svg",
+            url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
           },
         },
         mainEntityOfPage: {
@@ -145,7 +145,7 @@ export default async function SingleBlogPostPage({ params }: BlogPostPageProps) 
   };
 
   return (
-    <div className="bg-[#FCFBF8] dark:bg-[#080B11] text-slate-900 dark:text-white py-12 sm:py-16 transition-colors duration-200">
+    <div className="bg-[#FFFFFF] dark:bg-[#0B0A18] text-slate-900 dark:text-white py-12 sm:py-16 transition-colors duration-200">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -223,7 +223,7 @@ export default async function SingleBlogPostPage({ params }: BlogPostPageProps) 
         </article>
 
         {/* Internal Link CTA Banner */}
-        <div className="my-14 p-6 sm:p-8 rounded-3xl bg-[#F4EFE6] dark:bg-[#0B0F17] text-slate-900 dark:text-white border border-amber-900/10 dark:border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-6 transition-colors duration-200 shadow-sm">
+        <div className="my-14 p-6 sm:p-8 rounded-3xl bg-[#F2F0F9] dark:bg-[#0E0D1F] text-slate-900 dark:text-white border border-amber-900/10 dark:border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-6 transition-colors duration-200 shadow-sm">
           <div>
             <span className="text-xs uppercase font-bold text-amber-700 dark:text-amber-400 tracking-widest block mb-1">
               Ready to Experience Dubai?
@@ -253,7 +253,7 @@ export default async function SingleBlogPostPage({ params }: BlogPostPageProps) 
               {relatedArticles.map((rel) => (
                 <article
                   key={rel.id}
-                  className="group bg-white dark:bg-[#0E131F] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                  className="group bg-white dark:bg-[#141228] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div className="relative h-44 w-full overflow-hidden bg-slate-900">
                     <img

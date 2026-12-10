@@ -114,9 +114,9 @@ export default function PackagesCatalogFilter({
   }, [allPackages, selectedCategory, searchQuery, selectedDuration, sortBy]);
 
   return (
-    <div className="space-y-8">
-      {/* 1. Category Tabs Navigation */}
-      <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 pt-1 border-b border-[#C89B3C]/15">
+    <div className="min-w-0 space-y-8">
+      {/* 1. Category Tabs Navigation (scrolls sideways on narrow screens instead of widening the page) */}
+      <div className="flex w-full min-w-0 items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 pt-1 border-b border-[#5148E8]/15">
         {CATEGORY_TABS.map((tab) => {
           const isSelected = selectedCategory === tab.id;
           const count = categoryCounts[tab.id] || 0;
@@ -127,8 +127,8 @@ export default function PackagesCatalogFilter({
               onClick={() => selectCategory(tab.id)}
               className={`px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-sm ${
                 isSelected
-                  ? "bg-gradient-to-r from-[#C89B3C] to-[#E8C48A] text-[#17120D] shadow-md shadow-[#C89B3C]/20 scale-102"
-                  : "bg-white dark:bg-[#241A12] text-[#5E554C] dark:text-[#B8ADA2] hover:text-[#17120D] dark:hover:text-white border border-[#C89B3C]/20"
+                  ? "bg-[#5148E8] text-white shadow-md shadow-[#5148E8]/20 scale-102"
+                  : "bg-white dark:bg-[#1D1A3A] text-[#5E5B75] dark:text-[#A6A3BE] hover:text-[#17152E] dark:hover:text-white border border-[#5148E8]/20"
               }`}
             >
               <span className="text-base">{tab.icon}</span>
@@ -136,8 +136,8 @@ export default function PackagesCatalogFilter({
               <span
                 className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                   isSelected
-                    ? "bg-[#17120D] text-[#E8C48A]"
-                    : "bg-[#F5EEE3] dark:bg-[#17120D] text-[#8C6214] dark:text-[#B8ADA2]"
+                    ? "bg-[#17152E] text-[#D6B36A]"
+                    : "bg-[#F2F0F9] dark:bg-[#17152E] text-[#4038C4] dark:text-[#A6A3BE]"
                 }`}
               >
                 {count}
@@ -148,31 +148,31 @@ export default function PackagesCatalogFilter({
       </div>
 
       {/* 2. Search & Toolbar */}
-      <div className="bg-white dark:bg-[#241A12] p-4 sm:p-6 rounded-2xl border border-[#C89B3C]/20 shadow-md flex flex-col md:flex-row items-center justify-between gap-4 transition-colors duration-200">
+      <div className="bg-white dark:bg-[#1D1A3A] p-4 sm:p-6 rounded-2xl border border-[#5148E8]/20 shadow-md flex flex-col lg:flex-row items-center justify-between gap-4 transition-colors duration-200">
         {/* Search Bar */}
-        <div className="relative w-full md:w-96">
-          <Search className="w-4 h-4 text-[#C89B3C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <div className="relative w-full lg:w-96 lg:shrink-0">
+          <Search className="w-4 h-4 text-[#5148E8] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => dispatch(setSearchQuery(e.target.value))}
             placeholder="Search tours (e.g. BOGO, buggy, VIP, quad)..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#C89B3C]/25 bg-[#FBF7F0]/60 dark:bg-[#17120D]/60 text-[#17120D] dark:text-[#FBF7F0] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#C89B3C] focus:border-[#C89B3C] transition-all placeholder:text-gray-400"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#5148E8]/25 bg-[#F7F6FB]/60 dark:bg-[#17152E]/60 text-[#17152E] dark:text-[#F7F6FB] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#5148E8] focus:border-[#5148E8] transition-all placeholder:text-gray-400"
           />
         </div>
 
         {/* Duration Tags & Sort Dropdown */}
-        <div className="w-full md:w-auto flex flex-wrap items-center justify-between md:justify-end gap-3">
+        <div className="w-full min-w-0 lg:w-auto flex flex-wrap items-center justify-between lg:justify-end gap-3">
           {/* Duration Filters */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <div className="flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
             {durations.map((dur) => (
               <button
                 key={dur}
                 onClick={() => dispatch(setSelectedDuration(dur))}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedDuration === dur
-                    ? "bg-[#C89B3C] text-[#17120D] font-bold shadow-sm"
-                    : "bg-[#F5EEE3] dark:bg-[#17120D] text-[#5E554C] dark:text-[#B8ADA2] hover:text-[#17120D] dark:hover:text-white"
+                    ? "bg-[#5148E8] text-white font-bold shadow-sm"
+                    : "bg-[#F2F0F9] dark:bg-[#17152E] text-[#5E5B75] dark:text-[#A6A3BE] hover:text-[#17152E] dark:hover:text-white"
                 }`}
               >
                 {dur === "all" ? "All Durations" : dur}
@@ -181,12 +181,12 @@ export default function PackagesCatalogFilter({
           </div>
 
           {/* Sort By Dropdown */}
-          <div className="flex items-center gap-1.5 ml-auto md:ml-0">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#C89B3C]" />
+          <div className="flex items-center gap-1.5 ml-auto lg:ml-0">
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#5148E8]" />
             <select
               value={sortBy}
               onChange={(e) => dispatch(setSortBy(e.target.value as any))}
-              className="text-xs font-semibold bg-[#F5EEE3] dark:bg-[#17120D] text-[#17120D] dark:text-[#FBF7F0] border border-[#C89B3C]/20 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#C89B3C] cursor-pointer"
+              className="text-xs font-semibold bg-[#F2F0F9] dark:bg-[#17152E] text-[#17152E] dark:text-[#F7F6FB] border border-[#5148E8]/20 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#5148E8] cursor-pointer"
             >
               <option value="featured">Featured First</option>
               <option value="price-asc">Price: Low to High</option>
@@ -197,12 +197,12 @@ export default function PackagesCatalogFilter({
       </div>
 
       {/* 3. Results Count Bar */}
-      <div className="flex items-center justify-between text-xs text-[#5E554C] dark:text-[#B8ADA2] px-1">
+      <div className="flex items-center justify-between text-xs text-[#5E5B75] dark:text-[#A6A3BE] px-1">
         <span>
           Showing <strong>{filteredPackages.length}</strong> desert tour
           {filteredPackages.length !== 1 ? "s" : ""}
           {selectedCategory !== "all" && (
-            <span> in <strong className="text-[#8C6214] dark:text-[#E8C48A]">{CATEGORY_TABS.find((t) => t.id === selectedCategory)?.label}</strong></span>
+            <span> in <strong className="text-[#4038C4] dark:text-[#D6B36A]">{CATEGORY_TABS.find((t) => t.id === selectedCategory)?.label}</strong></span>
           )}
         </span>
         {(searchQuery || selectedDuration !== "all" || selectedCategory !== "all") && (
@@ -212,7 +212,7 @@ export default function PackagesCatalogFilter({
               dispatch(setSelectedDuration("all"));
               selectCategory("all");
             }}
-            className="text-[#8C6214] dark:text-[#E8C48A] hover:underline font-semibold cursor-pointer"
+            className="text-[#4038C4] dark:text-[#D6B36A] hover:underline font-semibold cursor-pointer"
           >
             Reset all filters
           </button>
@@ -227,11 +227,11 @@ export default function PackagesCatalogFilter({
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 bg-white dark:bg-[#241A12] rounded-3xl border border-[#C89B3C]/20 p-8 shadow-sm">
-          <p className="font-heading text-xl font-bold text-[#17120D] dark:text-[#FBF7F0]">
+        <div className="text-center py-16 bg-white dark:bg-[#1D1A3A] rounded-3xl border border-[#5148E8]/20 p-8 shadow-sm">
+          <p className="font-heading text-xl font-bold text-[#17152E] dark:text-[#F7F6FB]">
             No safari packages match your current search.
           </p>
-          <p className="text-xs text-[#5E554C] dark:text-[#B8ADA2] mt-2">
+          <p className="text-xs text-[#5E5B75] dark:text-[#A6A3BE] mt-2">
             Try choosing a different category or clearing search terms.
           </p>
           <button

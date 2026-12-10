@@ -21,22 +21,46 @@ const COMPANY_LINKS = [
   { label: "Contact & Location", href: "/contact" },
 ];
 
-const heading = "mb-5 text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-300";
-const link = "text-sand-400 transition-colors hover:text-amber-300";
+const heading = "mb-5 text-xs font-bold uppercase tracking-[0.18em] text-amber-300";
+const link = "text-sand-400 transition-colors hover:text-white";
+const iconClass = "h-4 w-4 shrink-0 text-amber-300";
 
-// Always night navy in both themes, so the page ends on the brand colour
+// Brand marks (the icon set has none), drawn at 24x24 like the other icons
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-[18px] w-[18px]" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-[18px] w-[18px]" aria-hidden="true">
+      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.2v3h2.5V21h2.8Z" />
+    </svg>
+  );
+}
+
+const SOCIAL_LINKS = [
+  { label: "Instagram", href: SITE_CONFIG.social.instagram, Icon: InstagramIcon },
+  { label: "Facebook", href: SITE_CONFIG.social.facebook, Icon: FacebookIcon },
+].filter((s) => Boolean(s.href));
+
+// Midnight-navy footer in both themes, with champagne headings and soft links
 export default function Footer() {
   const whatsappUrl = createWhatsAppUrl(SITE_CONFIG.contact.whatsapp, SITE_CONFIG.whatsappTemplates.general);
 
   return (
-    <footer className="border-t border-amber-500/20 bg-dune-950 pb-10 pt-16 text-sand-400 sm:pt-20">
+    <footer className="on-dark border-t border-amber-500/25 bg-dune-900 pb-10 pt-16 text-sand-400 sm:pt-20">
       <div className="container-page">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-12">
           {/* Brand */}
           <div className="space-y-5">
             <Link href="/" className="group flex items-center gap-3">
               <img
-                src="/images/logo-emblem.svg"
+                src="/images/logo-emblem.png"
                 alt=""
                 width={56}
                 height={56}
@@ -56,10 +80,25 @@ export default function Footer() {
               Dubai desert safaris with experienced drivers: dune bashing, camel rides, sandboarding, BBQ dinners and
               nights under the stars.
             </p>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-sm">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>WhatsApp Us</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn-whatsapp btn-sm">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>WhatsApp Us</span>
+              </a>
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 text-sand-50 transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-500 hover:text-white"
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
 
           <nav aria-label="Safari packages">
@@ -92,25 +131,25 @@ export default function Footer() {
             <h4 className={heading}>Dubai Office &amp; Bookings</h4>
             <ul className="space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <MapPin className={`mt-0.5 ${iconClass}`} aria-hidden="true" />
                 <span>{SITE_CONFIG.contact.address}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <Phone className={iconClass} aria-hidden="true" />
                 <a href={`tel:${toInternationalPhone(SITE_CONFIG.contact.phone)}`} className={link}>
                   {toInternationalPhone(SITE_CONFIG.contact.phone)}
                 </a>
               </li>
               {SITE_CONFIG.contact.email ? (
                 <li className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                  <Mail className={iconClass} aria-hidden="true" />
                   <a href={`mailto:${SITE_CONFIG.contact.email}`} className={`${link} break-all`}>
                     {SITE_CONFIG.contact.email}
                   </a>
                 </li>
               ) : null}
               <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+                <Clock className={`mt-0.5 ${iconClass}`} aria-hidden="true" />
                 <span>{SITE_CONFIG.contact.supportHours}</span>
               </li>
             </ul>
@@ -123,7 +162,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-5">
             <span>All prices in AED</span>
-            <Link href="/admin/login" className="transition-colors hover:text-amber-300" rel="nofollow">
+            <Link href="/admin/login" className="transition-colors hover:text-white" rel="nofollow">
               Admin
             </Link>
           </div>
