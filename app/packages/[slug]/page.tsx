@@ -334,7 +334,7 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
                   <SectionTitle id="reviews-heading" icon={MessageSquareQuote}>
                     Stories from the dunes
                   </SectionTitle>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {shownReviews.map((rev) => (
                       <figure key={rev.id} className="flex flex-col rounded-2xl border border-line bg-white p-5 dark:bg-dune-900">
                         <div className="flex items-center gap-0.5" aria-label={`${rev.rating} out of 5 stars`}>
@@ -395,7 +395,7 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
               {related.map((p) => (
                 <PackageCard key={p.id} pkg={toPackageCardData(p)} />
               ))}

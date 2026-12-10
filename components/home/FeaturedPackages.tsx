@@ -65,14 +65,14 @@ export default function FeaturedPackages({ packages }: FeaturedPackagesProps) {
 
         {/* Lead experience as a wide photo card, then the rest in rows of three (two on tablets) */}
         {lead && (
-          <ScrollReveal>
+          <ScrollReveal className="min-w-0">
             <PackageCard pkg={toPackageCardData(lead)} priority variant="feature" />
           </ScrollReveal>
         )}
         {rest.length > 0 && (
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:mt-7 lg:grid-cols-3 lg:gap-7">
+          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-7 lg:grid-cols-3 lg:gap-7">
             {rest.map((pkg, i) => (
-              <ScrollReveal key={pkg.id} delay={(i % 3) * 90} className="h-full">
+              <ScrollReveal key={pkg.id} delay={(i % 3) * 90} className="h-full min-w-0">
                 <PackageCard pkg={toPackageCardData(pkg)} />
               </ScrollReveal>
             ))}

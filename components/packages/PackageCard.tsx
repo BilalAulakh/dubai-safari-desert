@@ -134,7 +134,7 @@ export default function PackageCard({ pkg, priority = false, variant = "standard
 
   if (isFeature) {
     return (
-      <article className="group relative isolate flex h-full min-h-[36rem] flex-col justify-end overflow-hidden rounded-2xl bg-dune-900 text-white shadow-card sm:min-h-[32rem]">
+      <article className="group relative isolate flex h-full min-h-[36rem] w-full min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-dune-900 text-white shadow-card sm:min-h-[32rem]">
         <img
           src={optimizeImageUrl(pkg.main_image, 1200)}
           alt={pkg.name}
@@ -181,24 +181,24 @@ export default function PackageCard({ pkg, priority = false, variant = "standard
           )}
 
           <div className="mt-7 flex flex-wrap items-end justify-between gap-5 border-t border-white/15 pt-6">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs uppercase tracking-[0.16em] text-white/70">
                 From
                 {showDiscount && <span className="ml-2 normal-case tracking-normal line-through">AED {pkg.original_price}</span>}
               </p>
-              <p className="mt-1 whitespace-nowrap font-display text-[2rem] font-extrabold leading-none lining-nums tabular-nums text-white">
-                AED {pkg.price}
-                <span className="ml-1.5 text-sm font-medium text-white/70">{pkg.per_unit || "per person"}</span>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 font-display text-[2rem] font-extrabold leading-none lining-nums tabular-nums text-white">
+                <span className="whitespace-nowrap">AED {pkg.price}</span>
+                <span className="text-sm font-medium text-white/70">{pkg.per_unit || "per person"}</span>
               </p>
             </div>
-            <div className="relative z-10 grid w-full grid-cols-[auto_1fr_1fr] items-center gap-2.5 sm:flex sm:w-auto">
+            <div className="relative z-10 grid w-full grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 sm:flex sm:w-auto sm:gap-2.5">
               {whatsappButton}
-              <Link href={detailsHref} className="btn-luxury-outline px-3 sm:px-5" aria-label={`View details: ${pkg.name}`}>
-                View Details
+              <Link href={detailsHref} className="btn-luxury-outline min-w-0 px-2.5 sm:px-5" aria-label={`View details: ${pkg.name}`}>
+                <span className="truncate">View Details</span>
               </Link>
-              <Link href={bookingHref} className="btn-gold group/book px-3 sm:px-5">
-                <span>Book Now</span>
-                <ArrowRight className="hidden h-4 w-4 transition-transform motion-safe:group-hover/book:translate-x-0.5 sm:block" aria-hidden="true" />
+              <Link href={bookingHref} className="btn-gold group/book min-w-0 px-2.5 sm:px-5">
+                <span className="truncate">Book Now</span>
+                <ArrowRight className="hidden h-4 w-4 shrink-0 transition-transform motion-safe:group-hover/book:translate-x-0.5 sm:block" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -208,7 +208,7 @@ export default function PackageCard({ pkg, priority = false, variant = "standard
   }
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface shadow-card transition-[box-shadow,transform] duration-500 ease-out-soft hover:shadow-glow-amber motion-safe:hover:-translate-y-1 dark:ring-1 dark:ring-white/10">
+    <article className="group relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl bg-surface shadow-card transition-[box-shadow,transform] duration-500 ease-out-soft hover:shadow-glow-amber motion-safe:hover:-translate-y-1 dark:ring-1 dark:ring-white/10">
       {/* Image: fixed 3:2 box so nothing shifts while it loads */}
       <div className="relative aspect-[3/2] w-full overflow-hidden bg-sand-100 dark:bg-dune-900">
         <img
@@ -257,26 +257,26 @@ export default function PackageCard({ pkg, priority = false, variant = "standard
 
         <div className="mt-auto pt-5">
           <div className="flex items-end justify-between gap-3 border-t border-line pt-4">
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="text-xs text-muted">
                 From
                 {showDiscount && <span className="ml-1.5 line-through">AED {pkg.original_price}</span>}
               </p>
-              <p className="whitespace-nowrap font-display text-[1.5rem] font-extrabold leading-tight lining-nums tabular-nums text-brand-500 dark:text-brand-300">
-                AED {pkg.price}
-                <span className="ml-1 text-xs font-medium text-muted">{pkg.per_unit || "per person"}</span>
+              <p className="flex flex-wrap items-baseline gap-x-1.5 font-display text-[1.5rem] font-extrabold leading-tight lining-nums tabular-nums text-brand-500 dark:text-brand-300">
+                <span className="whitespace-nowrap">AED {pkg.price}</span>
+                <span className="text-xs font-medium leading-snug text-muted">{pkg.per_unit || "per person"}</span>
               </p>
             </div>
             {whatsappButton}
           </div>
 
           <div className="relative z-10 mt-4 grid grid-cols-2 gap-2.5">
-            <Link href={detailsHref} className="btn-outline btn-sm w-full" aria-label={`View details: ${pkg.name}`}>
-              <span>View Details</span>
+            <Link href={detailsHref} className="btn-outline btn-sm min-w-0 w-full px-2.5 sm:px-4" aria-label={`View details: ${pkg.name}`}>
+              <span className="truncate">View Details</span>
             </Link>
-            <Link href={bookingHref} className="btn-gold btn-sm group/book w-full">
-              <span>Book Now</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover/book:translate-x-0.5" aria-hidden="true" />
+            <Link href={bookingHref} className="btn-gold btn-sm group/book min-w-0 w-full px-2.5 sm:px-4">
+              <span className="truncate">Book Now</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover/book:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
