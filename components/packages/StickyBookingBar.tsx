@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
-import { Package } from "@/types";
+import { BookingPackageSummary } from "@/types";
 import { createWhatsAppUrl } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/config/site";
 
 interface StickyBookingBarProps {
-  pkg: Package;
+  pkg: BookingPackageSummary;
 }
 
 export default function StickyBookingBar({ pkg }: StickyBookingBarProps) {
@@ -33,7 +33,7 @@ export default function StickyBookingBar({ pkg }: StickyBookingBarProps) {
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>WhatsApp</span>
           </a>
-          <Link href={`/booking?package=${encodeURIComponent(pkg.id)}`} className="btn-gold btn-sm" id="sticky-book-now-cta">
+          <Link href={`/booking?package=${encodeURIComponent(pkg.id)}`} rel="nofollow" className="btn-gold btn-sm" id="sticky-book-now-cta">
             Book Now
           </Link>
         </div>

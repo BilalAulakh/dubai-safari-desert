@@ -6,13 +6,13 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Calendar, Users, MapPin, Send, AlertCircle } from "lucide-react";
 import { bookingSchema, BookingFormData } from "@/lib/validations/booking";
-import { Package, PickupLocation } from "@/types";
+import { BookingPackageSummary, PickupLocation } from "@/types";
 import { formatPrice, isPrivateVehiclePackage, PRIVATE_VEHICLE_CAPACITY } from "@/lib/utils";
 import { useAppDispatch } from "@/lib/redux/hooks";
 import { submitBookingRequest } from "@/lib/redux/slices/bookingsSlice";
 
 interface BookingFormProps {
-  packages: Package[];
+  packages: BookingPackageSummary[];
   pickupLocations: PickupLocation[];
   defaultPackageId?: string;
   defaultAdults?: number;

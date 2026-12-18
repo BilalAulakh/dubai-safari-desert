@@ -196,7 +196,7 @@ export default function PackageCard({ pkg, priority = false, variant = "standard
               <Link href={detailsHref} className="btn-luxury-outline min-w-0 px-2.5 sm:px-5" aria-label={`View details: ${pkg.name}`}>
                 <span className="truncate">View Details</span>
               </Link>
-              <Link href={bookingHref} className="btn-gold group/book min-w-0 px-2.5 sm:px-5">
+              <Link href={bookingHref} rel="nofollow" className="btn-gold group/book min-w-0 px-2.5 sm:px-5">
                 <span className="truncate">Book Now</span>
                 <ArrowRight className="hidden h-4 w-4 shrink-0 transition-transform motion-safe:group-hover/book:translate-x-0.5 sm:block" aria-hidden="true" />
               </Link>
@@ -274,7 +274,7 @@ export default function PackageCard({ pkg, priority = false, variant = "standard
             <Link href={detailsHref} className="btn-outline btn-sm min-w-0 w-full px-2.5 sm:px-4" aria-label={`View details: ${pkg.name}`}>
               <span className="truncate">View Details</span>
             </Link>
-            <Link href={bookingHref} className="btn-gold btn-sm group/book min-w-0 w-full px-2.5 sm:px-4">
+            <Link href={bookingHref} rel="nofollow" className="btn-gold btn-sm group/book min-w-0 w-full px-2.5 sm:px-4">
               <span className="truncate">Book Now</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform motion-safe:group-hover/book:translate-x-0.5" aria-hidden="true" />
             </Link>

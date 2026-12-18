@@ -46,6 +46,16 @@ export async function getPackages(): Promise<Package[]> {
   return packages.filter((p) => p.active);
 }
 
+const VIP_QUAD_PACKAGE_NAME = "VIP Evening Desert Safari Dubai with ATV Quad Bike Ride";
+const VIP_QUAD_PACKAGE_SLUG = "vip-evening-desert-safari-dubai-with-atv-quad-bike-ride";
+
+function normalizePackageSlug<T extends { name?: string; slug?: string }>(pkg: T): T {
+  if (pkg.name?.trim().toLowerCase() === VIP_QUAD_PACKAGE_NAME.toLowerCase()) {
+    return { ...pkg, slug: VIP_QUAD_PACKAGE_SLUG };
+  }
+  return pkg;
+}
+
 export async function getAllPackages(): Promise<Package[]> {
   try {
     const supabase = getServerSupabase();
@@ -57,7 +67,8 @@ export async function getAllPackages(): Promise<Package[]> {
       // Once the DB has packages it is the source of truth; code data only fills
       // in fields the DB lacks, so admin deletes aren't resurrected from code
       if (!error && data && data.length > 0) {
-        return data.map((pkg: any) => {
+        return data.map((rawPkg: Partial<Package> & Record<string, unknown>) => {
+          const pkg = normalizePackageSlug(rawPkg);
           const fallback = fallbackPackages.find((f) => f.slug === pkg.slug || f.id === pkg.id);
           return {
             ...fallback,
@@ -70,7 +81,7 @@ export async function getAllPackages(): Promise<Package[]> {
             inclusions: fallback?.inclusions || ["4x4 Dune Bashing", "Camel Ride", "BBQ Dinner", "Live Shows"],
             exclusions: fallback?.exclusions || ["Alcoholic Drinks", "Quad Bike (optional)"],
             itinerary: fallback?.itinerary || [],
-          };
+          } as Package;
         });
       }
     }
@@ -94,18 +105,29 @@ export async function getPackageBySlug(slug: string): Promise<Package | null> {
   try {
     const supabase = getServerSupabase();
     if (supabase) {
-      const { data, error } = await supabase
+      const selectCols = "id, name, slug, short_description, description, price, duration, featured, active, main_image, gallery, pickup_info, cancellation_policy, seo_title, seo_description";
+      let { data, error } = await supabase
         .from("packages")
-        .select("id, name, slug, short_description, description, price, duration, featured, active, main_image, gallery, pickup_info, cancellation_policy, seo_title, seo_description")
+        .select(selectCols)
         .eq("slug", slug)
         .maybeSingle();
 
+      // Recover if the VIP quad package row in DB was stored under a mismatched slug
+      if (!error && !data && slug === VIP_QUAD_PACKAGE_SLUG) {
+        ({ data, error } = await supabase
+          .from("packages")
+          .select(selectCols)
+          .ilike("name", VIP_QUAD_PACKAGE_NAME)
+          .maybeSingle());
+      }
+
       if (!error && data) {
-        const fallback = fallbackPackages.find((f) => f.slug === data.slug || f.id === data.id);
+        const normalized = normalizePackageSlug(data);
+        const fallback = fallbackPackages.find((f) => f.slug === normalized.slug || f.id === normalized.id);
         return {
           ...fallback,
-          ...data,
-          price: Number(data.price),
+          ...normalized,
+          price: Number(normalized.price),
           original_price: fallback?.original_price,
           per_unit: fallback?.per_unit,
           category: fallback?.category,

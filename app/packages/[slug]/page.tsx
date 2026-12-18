@@ -19,7 +19,8 @@ import {
 } from "lucide-react";
 import { getApprovedReviews, getPackageBySlug, getPackages } from "@/lib/data/store";
 import PackageGallery from "@/components/packages/PackageGallery";
-import { formatPrice, createWhatsAppUrl } from "@/lib/utils";
+import { formatPrice, createWhatsAppUrl, toInternationalPhone } from "@/lib/utils";
+import type { BookingPackageSummary } from "@/types";
 import { SITE_CONFIG } from "@/lib/config/site";
 import { PACKAGE_FILTERS } from "@/lib/config/packageGroups";
 import StickyBookingBar from "@/components/packages/StickyBookingBar";
@@ -51,10 +52,17 @@ export async function generateMetadata({ params }: PackagePageProps): Promise<Me
     };
   }
 
-  const baseTitle = pkg.seo_title || pkg.name;
-  const title = baseTitle.includes(SITE_CONFIG.name) ? baseTitle : `${baseTitle} | ${SITE_CONFIG.name}`;
-  const description =
-    pkg.seo_description || `${pkg.short_description} Starting from ${formatPrice(pkg.price)} per person.`;
+  const isMorningSafari = pkg.slug === "morning-desert-safari";
+  const baseTitle = isMorningSafari
+    ? "Morning Desert Safari Dubai | Sunrise Dune Bashing & Camel Ride"
+    : pkg.seo_title || pkg.name;
+  const title =
+    isMorningSafari || baseTitle.includes(SITE_CONFIG.name)
+      ? baseTitle
+      : `${baseTitle} | ${SITE_CONFIG.name}`;
+  const description = isMorningSafari
+    ? "Start your day with a Dubai morning desert safari. Enjoy 4x4 red dune bashing, sunrise views, camel rides, sandboarding & hotel pickup with Safari Dune Tours."
+    : pkg.seo_description || `${pkg.short_description} Starting from ${formatPrice(pkg.price)} per person.`;
   const canonicalUrl = `${SITE_CONFIG.url}/packages/${pkg.slug}`;
 
   return {
@@ -110,13 +118,26 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
   const [allPackages, reviews] = await Promise.all([getPackages(), getApprovedReviews()]);
   const shownReviews = reviews.slice(0, 3);
 
-  // "You may also like": same browsing group first, then anything else, never this package
+  const isMorningSafari = pkg.slug === "morning-desert-safari";
+  const phoneInternational = toInternationalPhone(SITE_CONFIG.contact.phone);
+
+  // "You may also like": same browsing group first, then anything else, never this package.
+  // On Morning Desert Safari, feature Evening Desert Safari and VIP Private Safari directly.
   const group = PACKAGE_FILTERS.find((f) => f.matches(pkg));
   const others = allPackages.filter((p) => p.active && p.slug !== pkg.slug);
-  const related = [
-    ...others.filter((p) => group?.matches(p)),
-    ...others.filter((p) => !group?.matches(p)),
-  ].slice(0, 3);
+  const prioritySlugs = isMorningSafari
+    ? ["evening-desert-safari", "vip-private-desert-safari-dubai", "private-morning-desert-safari-dubai"]
+    : [];
+  const prioritized = prioritySlugs
+    .map((s) => others.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const related = Array.from(
+    new Set([
+      ...prioritized,
+      ...others.filter((p) => group?.matches(p)),
+      ...others.filter((p) => !group?.matches(p)),
+    ])
+  ).slice(0, 3);
 
   // Photos: main photo first, then the gallery, no repeats
   const allPhotos = Array.from(new Set([pkg.main_image, ...(pkg.gallery || [])].filter(Boolean)));
@@ -133,25 +154,41 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
   const tripJsonLd = {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
-    name: pkg.name,
-    description: pkg.short_description,
+    name: isMorningSafari ? "Morning Desert Safari Dubai" : pkg.name,
+    url: `${SITE_CONFIG.url}/packages/${pkg.slug}`,
+    description: isMorningSafari
+      ? "Morning desert safari in Dubai with hotel pickup, 4x4 dune bashing, sunrise views, camel rides, and sandboarding."
+      : pkg.short_description,
     image: pkg.main_image,
     touristType: ["Adventure Tourism", "Cultural Tourism"],
+    provider: {
+      "@type": "TravelAgency",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.url,
+      telephone: phoneInternational,
+    },
     offers: {
       "@type": "Offer",
       price: pkg.price,
       priceCurrency: "AED",
       availability: "https://schema.org/InStock",
-      url: `${SITE_CONFIG.url}/packages/${pkg.slug}`,
-    },
-    provider: {
-      "@type": "Organization",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
+      url: isMorningSafari
+        ? `${SITE_CONFIG.url}/booking`
+        : `${SITE_CONFIG.url}/packages/${pkg.slug}`,
     },
   };
 
   const listItem = "flex items-start gap-3 text-[0.9375rem] leading-relaxed";
+
+  const bookingPkg: BookingPackageSummary = {
+    id: pkg.id,
+    name: pkg.name,
+    slug: pkg.slug,
+    price: pkg.price,
+    original_price: pkg.original_price,
+    per_unit: pkg.per_unit,
+    badges: pkg.badges,
+  };
 
   return (
     <div className="bg-page text-ink">
@@ -185,6 +222,9 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
                 {pkg.review_count ? <span>({pkg.review_count} reviews)</span> : null}
               </li>
             ) : null}
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 font-semibold text-ink dark:bg-dune-900">
+              From AED {pkg.price}
+            </li>
             <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 dark:bg-dune-900">
               <Clock className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
               {pkg.duration}
@@ -323,7 +363,7 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
                   </ul>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="link-arrow mt-5 min-h-11">
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Question about this tour? Ask us on WhatsApp</span>
+                    <span>Question about this tour? WhatsApp us ({phoneInternational})</span>
                   </a>
                 </section>
               )}
@@ -373,7 +413,7 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
           {/* ── Booking panel ────────────────────────────────────────── */}
           <aside aria-label="Book this tour" className="min-w-0">
             <div className="lg:sticky lg:top-24">
-              <FlexiblePriceCalculator pkg={pkg} />
+              <FlexiblePriceCalculator pkg={bookingPkg} />
             </div>
           </aside>
         </div>
@@ -404,7 +444,7 @@ export default async function PackageDetailPage({ params }: PackagePageProps) {
         </section>
       )}
 
-      <StickyBookingBar pkg={pkg} />
+      <StickyBookingBar pkg={bookingPkg} />
     </div>
   );
 }

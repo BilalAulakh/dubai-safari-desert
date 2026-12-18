@@ -3,12 +3,12 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { Users, Car, MessageCircle, ShieldCheck, ArrowRight, Minus, Plus, Sparkles } from "lucide-react";
-import { Package } from "@/types";
+import { BookingPackageSummary } from "@/types";
 import { createWhatsAppUrl, isPrivateVehiclePackage, PRIVATE_VEHICLE_CAPACITY } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/config/site";
 
 interface FlexiblePriceCalculatorProps {
-  pkg: Package;
+  pkg: BookingPackageSummary;
 }
 
 const MIN_GUESTS = 1;
@@ -245,7 +245,7 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
 
         {/* Actions */}
         <div className="space-y-2">
-          <Link href={`/booking?package=${encodeURIComponent(pkg.id)}&adults=${guests}`} className="btn-gold group w-full">
+          <Link href={`/booking?package=${encodeURIComponent(pkg.id)}&adults=${guests}`} rel="nofollow" className="btn-gold group w-full">
             <span>Book this rate</span>
             <ArrowRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>

@@ -60,6 +60,7 @@ export default function FloatingWhatsApp() {
 
         <Link
           href={bookingHref}
+          rel={packageSlug ? "nofollow" : undefined}
           className="flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-3 text-small font-bold text-white shadow-cta transition-transform active:scale-95"
         >
           <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />

@@ -632,8 +632,8 @@ export const initialPackages: Package[] = [
     ],
     "pickup_info": "Pickup from any hotel or home in Dubai between 05:00 and 05:30 AM.",
     "cancellation_policy": "Free cancellation up to 24 hours prior to departure.",
-    "seo_title": "Morning Desert Safari Dubai | Early Morning Dune Bashing & Camel Ride",
-    "seo_description": "Book Morning Desert Safari in Dubai. 05:00 AM pickup, 4x4 red dune bashing, morning photography, camel rides, sandboarding, and hotel transfers."
+    "seo_title": "Morning Desert Safari Dubai | Sunrise Dune Bashing & Camel Ride",
+    "seo_description": "Start your day with a Dubai morning desert safari. Enjoy 4x4 red dune bashing, sunrise views, camel rides, sandboarding & hotel pickup with Safari Dune Tours."
   },
   {
     "id": "pkg-private-morning-safari",

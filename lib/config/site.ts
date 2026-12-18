@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
   contact: {
     phone: "+971569137131",
     whatsapp: "+971569137131",
-    email: "infoaboutsafaridunetour@gmail.com",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "infoaboutsafaridunetour@gmail.com",
     address: "Dubai, United Arab Emirates",
     supportHours: "Open Daily: 08:00 AM – 11:00 PM (GST)",
     googleMapsUrl: "https://maps.google.com/?q=Dubai+Desert+Safari",

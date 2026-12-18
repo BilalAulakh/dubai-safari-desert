@@ -37,6 +37,16 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
     getPickupLocations(),
   ]);
 
+  const slimPackages = packages.map(({ id, name, slug, price, original_price, per_unit, badges }) => ({
+    id,
+    name,
+    slug,
+    price,
+    original_price,
+    per_unit,
+    badges,
+  }));
+
   const whatsappUrl = createWhatsAppUrl(
     SITE_CONFIG.contact.whatsapp,
     "Hello Safari Dune, I would like assistance with making a booking."
@@ -83,7 +93,7 @@ export default async function BookingPage({ searchParams }: BookingPageProps) {
 
         {/* Booking Form */}
         <BookingForm
-          packages={packages}
+          packages={slimPackages}
           pickupLocations={pickupLocations}
           defaultPackageId={packageParam}
           defaultAdults={adultsParam}

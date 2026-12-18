@@ -126,6 +126,7 @@ export default async function RootLayout({
         contactPoint: {
           "@type": "ContactPoint",
           telephone: toInternationalPhone(SITE_CONFIG.contact.phone),
+          email: SITE_CONFIG.contact.email,
           contactType: "customer service",
           areaServed: "AE",
           availableLanguage: ["English", "Arabic"],

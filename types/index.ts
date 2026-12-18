@@ -74,6 +74,12 @@ export interface Package {
   updated_at?: string;
 }
 
+/** Slim subset of Package needed by client booking calculators and forms. */
+export type BookingPackageSummary = Pick<
+  Package,
+  "id" | "name" | "slug" | "price" | "original_price" | "per_unit" | "badges"
+>;
+
 export interface Booking {
   id: string;
   booking_reference: string;
