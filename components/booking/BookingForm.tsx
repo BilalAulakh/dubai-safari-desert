@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Calendar, Users, MapPin, Send, AlertCircle } from "lucide-react";
 import { bookingSchema, BookingFormData } from "@/lib/validations/booking";
 import { Package, PickupLocation } from "@/types";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, isPrivateVehiclePackage, PRIVATE_VEHICLE_CAPACITY } from "@/lib/utils";
 import { useAppDispatch } from "@/lib/redux/hooks";
 import { submitBookingRequest } from "@/lib/redux/slices/bookingsSlice";
 
@@ -70,26 +70,38 @@ export default function BookingForm({
   const childrenCount = watch("children") || 0;
   const totalGuests = adultsCount + childrenCount;
 
-  // Flexible group discount tier calculation
-  const isPerVehicle = selectedPackage?.per_unit && (
-    selectedPackage.per_unit.toLowerCase().includes("buggy") ||
-    selectedPackage.per_unit.toLowerCase().includes("quad") ||
-    selectedPackage.per_unit.toLowerCase().includes("bike")
-  );
+  // Flexible group discount tier & private-vehicle calculation
+  const isPrivateOnlyTour = selectedPackage ? isPrivateVehiclePackage(selectedPackage) : false;
+  const isPerVehicle =
+    !isPrivateOnlyTour &&
+    Boolean(
+      selectedPackage?.per_unit &&
+        (selectedPackage.per_unit.toLowerCase().includes("buggy") ||
+          selectedPackage.per_unit.toLowerCase().includes("quad") ||
+          selectedPackage.per_unit.toLowerCase().includes("bike"))
+    );
 
   let discountPercent = 0;
-  if (!isPerVehicle) {
+  if (!isPerVehicle && !isPrivateOnlyTour) {
     if (totalGuests >= 6) discountPercent = 15;
     else if (totalGuests >= 3) discountPercent = 10;
-  } else if (adultsCount >= 3) {
+  } else if (isPerVehicle && adultsCount >= 3) {
     discountPercent = 10;
   }
 
-  const standardTotalAED = selectedPackage
-    ? selectedPackage.price * adultsCount + selectedPackage.price * 0.7 * childrenCount
+  const privateVehiclesNeeded = isPrivateOnlyTour
+    ? Math.max(1, Math.ceil(totalGuests / PRIVATE_VEHICLE_CAPACITY))
     : 0;
 
-  const estimatedTotalAED = Math.round(standardTotalAED * (1 - discountPercent / 100));
+  const standardTotalAED = selectedPackage
+    ? isPrivateOnlyTour
+      ? selectedPackage.price * privateVehiclesNeeded
+      : selectedPackage.price * adultsCount + selectedPackage.price * 0.7 * childrenCount
+    : 0;
+
+  const estimatedTotalAED = isPrivateOnlyTour
+    ? standardTotalAED
+    : Math.round(standardTotalAED * (1 - discountPercent / 100));
   const groupSavings = standardTotalAED - estimatedTotalAED;
 
   const onSubmit = async (data: BookingFormData) => {
@@ -337,9 +349,11 @@ export default function BookingForm({
       <div className="p-7 rounded-2xl bg-[#F2F0F9] dark:bg-[#141228] border border-[#5148E8]/25 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div>
           <span className="text-xs font-semibold uppercase tracking-wider text-[#5E5B75] dark:text-[#A6A3BE]">
-            Estimated Safari Total (Flexible Group Pricing)
+            {isPrivateOnlyTour
+              ? "Estimated Safari Total (Private 4×4 Vehicle)"
+              : "Estimated Safari Total (Flexible Group Pricing)"}
           </span>
-          <div className="flex items-baseline gap-2.5 mt-1">
+          <div className="flex flex-wrap items-baseline gap-2.5 mt-1">
             {groupSavings > 0 && (
               <span className="text-sm font-bold text-gray-400 line-through">
                 {formatPrice(standardTotalAED)}
@@ -349,7 +363,9 @@ export default function BookingForm({
               {formatPrice(estimatedTotalAED)}
             </span>
             <span className="text-xs text-[#5E5B75] dark:text-[#A6A3BE]">
-              ({adultsCount} Adult{adultsCount > 1 ? "s" : ""}{childrenCount > 0 ? `, ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""})
+              {isPrivateOnlyTour
+                ? `(${privateVehiclesNeeded} Private 4×4 ${privateVehiclesNeeded > 1 ? "Cars" : "Car"} · ${adultsCount} Adult${adultsCount > 1 ? "s" : ""}${childrenCount > 0 ? `, ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""})`
+                : `(${adultsCount} Adult${adultsCount > 1 ? "s" : ""}${childrenCount > 0 ? `, ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""})`}
             </span>
           </div>
 

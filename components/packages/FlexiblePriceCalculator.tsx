@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import { Users, Car, MessageCircle, ShieldCheck, ArrowRight, Minus, Plus, Sparkles } from "lucide-react";
 import { Package } from "@/types";
-import { createWhatsAppUrl } from "@/lib/utils";
+import { createWhatsAppUrl, isPrivateVehiclePackage, PRIVATE_VEHICLE_CAPACITY } from "@/lib/utils";
 import { SITE_CONFIG } from "@/lib/config/site";
 
 interface FlexiblePriceCalculatorProps {
@@ -20,13 +20,23 @@ export default function FlexiblePriceCalculator({ pkg }: FlexiblePriceCalculator
   const guestsLabelId = useId();
   const vehicleLabelId = useId();
 
-  // Pricing rules (unchanged): group discounts on shared tours, private cars priced per car,
-  // buggies and quads priced per vehicle
+  // Pricing rules:
+  // - Private-only 4x4 tours (e.g. AED 850 per 4x4 Jeep up to 7 guests) use pkg.price per car directly
+  // - Buggy/quad packages are priced per vehicle (10% off at 3+)
+  // - Standard per-person tours allow Sharing 4x4 (10% off 3+, 15% off 6+) or Private 4x4 upgrade
   const basePricePerPerson = pkg.price;
-  const isPerVehicle = pkg.per_unit && (pkg.per_unit.toLowerCase().includes("buggy") || pkg.per_unit.toLowerCase().includes("quad") || pkg.per_unit.toLowerCase().includes("bike"));
+  const isPrivateOnlyTour = isPrivateVehiclePackage(pkg);
+  const isPerVehicle =
+    !isPrivateOnlyTour &&
+    Boolean(
+      pkg.per_unit &&
+        (pkg.per_unit.toLowerCase().includes("buggy") ||
+          pkg.per_unit.toLowerCase().includes("quad") ||
+          pkg.per_unit.toLowerCase().includes("bike"))
+    );
 
   let discountPercent = 0;
-  if (!isPerVehicle) {
+  if (!isPerVehicle && !isPrivateOnlyTour) {
     if (guests >= 6) {
       discountPercent = 15;
     } else if (guests >= 3) {
@@ -40,7 +50,12 @@ export default function FlexiblePriceCalculator({ pkg }: FlexiblePriceCalculator
   let vehiclesNeeded = 0;
   let privateRatePerCar = 0;
 
-  if (isPerVehicle) {
+  if (isPrivateOnlyTour) {
+    vehiclesNeeded = Math.ceil(guests / PRIVATE_VEHICLE_CAPACITY);
+    privateRatePerCar = basePricePerPerson;
+    totalPrice = privateRatePerCar * vehiclesNeeded;
+    originalTotal = (pkg.original_price || privateRatePerCar) * vehiclesNeeded;
+  } else if (isPerVehicle) {
     totalPrice = basePricePerPerson * guests;
     originalTotal = (pkg.original_price || basePricePerPerson) * guests;
     if (guests >= 3) {
@@ -58,16 +73,16 @@ export default function FlexiblePriceCalculator({ pkg }: FlexiblePriceCalculator
     originalTotal = (pkg.original_price || basePricePerPerson) * guests;
   }
 
-  const isPrivate = !isPerVehicle && vehicleType === "private";
-  // Savings only against the package's real list price; a private car has no list price to compare
-  const totalSavings = isPrivate ? 0 : Math.max(0, originalTotal - totalPrice);
+  const isPrivate = isPrivateOnlyTour || (!isPerVehicle && vehicleType === "private");
+  // Savings against list price: private-only packages have a real per-car original_price; private upgrades on per-person tours do not
+  const totalSavings = isPrivate && !isPrivateOnlyTour ? 0 : Math.max(0, originalTotal - totalPrice);
   const subtotal = basePricePerPerson * guests;
   const groupDiscount = isPrivate ? 0 : Math.max(0, subtotal - totalPrice);
   const unitWord = isPerVehicle ? (guests > 1 ? "vehicles" : "vehicle") : guests > 1 ? "guests" : "guest";
 
   const inquiryMessage = `Hello Safari Dune Tours! I am looking for a flexible price for *${pkg.name}*.
-• Group Size: *${guests} Guests*
-• Tour Mode: *${vehicleType === "private" ? "VIP Private 4x4 Car" : "Sharing 4x4"}*
+• Group Size: *${guests} ${unitWord}*
+• Tour Mode: *${isPrivate ? `Private 4x4 Jeep (${vehiclesNeeded} ${vehiclesNeeded > 1 ? "cars" : "car"})` : "Sharing 4x4"}*
 • Estimated Quote: *AED ${totalPrice}*
 Can you confirm your best flexible rate and today's availability? Thank you!`;
 
@@ -137,8 +152,8 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
           </div>
         </div>
 
-        {/* Sharing vs private 4x4 (tours only, not standalone buggies) */}
-        {!isPerVehicle && (
+        {/* Vehicle selection for shared tours; private-only tours show their included private 4x4 without a Sharing option */}
+        {!isPerVehicle && !isPrivateOnlyTour && (
           <div role="group" aria-labelledby={vehicleLabelId}>
             <span id={vehicleLabelId} className={`${labelClass} mb-2`}>
               <Car className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
@@ -164,6 +179,18 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
                 ? "An exclusive Land Cruiser for your group (up to 6-7 seats per car)."
                 : "Shared 4x4 seating with other travellers."}
             </p>
+          </div>
+        )}
+
+        {isPrivateOnlyTour && (
+          <div>
+            <span className={`${labelClass} mb-2`}>
+              <Car className="h-4 w-4 text-brand-600 dark:text-brand-300" aria-hidden="true" />
+              Vehicle
+            </span>
+            <div className="rounded-xl border border-line bg-surface-alt px-3.5 py-2.5 text-sm font-semibold text-ink">
+              Private 4×4 Land Cruiser (up to {PRIVATE_VEHICLE_CAPACITY} guests per car)
+            </div>
           </div>
         )}
 
@@ -210,7 +237,9 @@ Can you confirm your best flexible rate and today's availability? Thank you!`;
             )}
           </div>
           <p className="mt-1 text-sm text-muted">
-            {isPrivate ? `Private car for ${guests} ${unitWord}` : `About AED ${Math.round(totalPrice / guests)} each`}
+            {isPrivate
+              ? `${vehiclesNeeded > 1 ? `${vehiclesNeeded} private cars` : "Private car"} for ${guests} ${unitWord}`
+              : `About AED ${Math.round(totalPrice / guests)} each`}
           </p>
         </div>
 

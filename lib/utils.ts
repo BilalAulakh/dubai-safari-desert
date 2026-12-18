@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { Package } from "@/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -57,4 +58,14 @@ export function optimizeImageUrl(url: string, width = 800, quality = 80): string
     return `${cleanUrl}?auto=format&fit=crop&w=${width}&q=${quality}`;
   }
   return url;
+}
+
+export const PRIVATE_VEHICLE_CAPACITY = 7;
+
+/** True when a package is sold per private 4x4 Jeep / Land Cruiser (up to 7 guests) rather than per person. */
+export function isPrivateVehiclePackage(pkg: Pick<Package, "slug" | "per_unit" | "badges">): boolean {
+  const perUnit = (pkg.per_unit || "").toLowerCase();
+  if (/4x4|jeep|land cruiser|private\s*car/.test(perUnit)) return true;
+  if (perUnit === "per person") return false;
+  return /(^|-)private(-|$)/.test(pkg.slug) || (pkg.badges ?? []).some((b) => /\bprivate\b/i.test(b));
 }
